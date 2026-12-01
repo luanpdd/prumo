@@ -89,15 +89,18 @@ test('benchmarks: committed results/latest.json and results/latest.md exist and 
   const mdPath = path.join(REPO_ROOT, 'benchmarks', 'results', 'latest.md');
   const readmePath = path.join(REPO_ROOT, 'benchmarks', 'README.md');
 
-  const [rawJson, rawMd, rawReadme] = await Promise.all([
+  const [rawJson, rawMd, rawReadme, rawPkg] = await Promise.all([
     fs.readFile(jsonPath, 'utf8'),
     fs.readFile(mdPath, 'utf8'),
     fs.readFile(readmePath, 'utf8'),
+    fs.readFile(path.join(REPO_ROOT, 'package.json'), 'utf8'),
   ]);
 
+  const pkg = JSON.parse(rawPkg);
   const parsed = JSON.parse(rawJson);
   assert.equal(parsed.schemaVersion, 1);
-  assert.equal(parsed.package.name, '@luanpdd/prumo');
+  assert.equal(parsed.package.name, pkg.name);
+  assert.equal(parsed.package.version, pkg.version);
   assert.equal(parsed.environment.iterations, 15);
   assert.equal(parsed.environment.manifestVerifiedOnDisk, true);
   assert.ok(parsed.scoreboard.catalog.ideTargets >= 9, 'expected >= 9 IDE targets');

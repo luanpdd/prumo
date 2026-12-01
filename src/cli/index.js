@@ -46,6 +46,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 
+// Prevent `Error: write EPIPE` when CLI output is piped to `head` under `bash -o pipefail` (publish.yml).
+process.stdout.on('error', (err) => { if (err && err.code === 'EPIPE') process.exit(0); throw err; });
+
 // Brand alias bridge (docs/BRAND.md §2.3): accept PRUMO_* env vars while keeping
 // KIT_MCP_* canonical across all core/ui modules.
 for (const k of ['KIT_ROOT', 'NO_UI', 'NO_BROWSER', 'LOG_DIR', 'LOG_RETENTION_DAYS', 'INSPECT', 'NOTIFY', 'STATUSLINE_FORMAT', 'SYNC_BATCH_SIZE', 'FORCE_FULL_SYNC', 'SKIP_MANIFEST_CHECK']) {

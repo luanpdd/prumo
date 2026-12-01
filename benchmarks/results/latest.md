@@ -1,12 +1,12 @@
 # Measured Repository Benchmarks (`latest`)
 
-> Generated deterministically by `node benchmarks/run-eval.mjs` on Node `v26.13.1` (`win32/x64`, 15 timed iterations per operation, completed in `6891.9 ms`).
+> Generated deterministically by `node benchmarks/run-eval.mjs` on Node `v26.13.1` (`win32/x64`, 15 timed iterations per operation, completed in `3790 ms`).
 > See [`benchmarks/README.md`](../README.md) for reproduction commands and strict honesty boundaries.
 
 ## Scoreboard
 
 ```text
-  @luanpdd/prumo measured footprint & guardrails · v1.46.0 · 288 md resources (+2 workflows)
+  @luanpdd/prumo measured footprint & guardrails · v1.47.0 · 288 md resources (+2 workflows)
 
   all packs (copy)        ████████████████████  100.0%   (801,821 est. tokens · 3220.1 KiB)
   core + supabase* (copy) █████████████████···   83.2%   ▼ 16.8%  (240 res)
@@ -16,7 +16,7 @@
   core only (ref stubs)   ····················    2.4%   ▼ 97.6%  (leanest install)
 
   Always-on CLAUDE.md index (core vs all):  2,286 vs 8,209 est. tokens  (▼ 72.2%)
-  Cold listKit(stubsOnly) vs full read:     p50 19.55 ms vs 28.42 ms  (1.45x faster)
+  Cold listKit(stubsOnly) vs full read:     p50 16.22 ms vs 18.44 ms  (1.14x faster)
   cost_tier declared (agents + skills):     189/189 (100.0%)
   Frontmatter quality gate pass rate:       288/288 (100.0%)
   Workflow & security gates shipped:        24 gates (17 blocking, 7 consultive)
@@ -52,13 +52,13 @@ Measured in-process with `performance.now()` over **15 iterations** (after 1 JIT
 
 | Operation | p50 (ms) | p95 (ms) | Min (ms) | Max (ms) | Notes |
 |---|---:|---:|---:|---:|---|
-| `listKit({ stubsOnly: false })` (cold) | **28.42** | 35.28 | 19.93 | 35.28 | Full UTF-8 read + YAML parse of 290 resources |
-| `listKit({ stubsOnly: true })` (cold) | **19.55** | 29.47 | 16.69 | 29.47 | 4 KiB head-read optimization (**1.45x** vs full cold) |
+| `listKit({ stubsOnly: false })` (cold) | **18.44** | 31.66 | 17.42 | 31.66 | Full UTF-8 read + YAML parse of 290 resources |
+| `listKit({ stubsOnly: true })` (cold) | **16.22** | 19.79 | 14.99 | 19.79 | 4 KiB head-read optimization (**1.14x** vs full cold) |
 | `listKit()` (warm 30s TTL cache) | **0** | 0.01 | 0 | 0.01 | In-memory Map hit during active MCP session |
-| `applyPackFilter(['supabase'])` (cold) | **14.37** | 15.66 | 13.77 | 15.66 | Pack manifest load + DAG closure + glob filter |
-| `syncTo('claude-code', { dryRun: true })` (cold) | **22.93** | 31.62 | 20.29 | 31.62 | Full stub render + `CLAUDE.md` aggregation + tree walk |
-| `MCP createServer + tools/list` (cold) | **20.97** | 32.53 | 17.25 | 32.53 | Server bootstrap + live `{{AGENTS}}/{{COMMANDS}}/{{SKILLS}}` hydration |
-| `MCP createServer + tools/list` (warm) | **0.18** | 0.46 | 0.15 | 0.46 | Schema hydration with pre-warmed catalog cache |
+| `applyPackFilter(['supabase'])` (cold) | **14.1** | 16.63 | 13.52 | 16.63 | Pack manifest load + DAG closure + glob filter |
+| `syncTo('claude-code', { dryRun: true })` (cold) | **22.04** | 26.65 | 19.69 | 26.65 | Full stub render + `CLAUDE.md` aggregation + tree walk |
+| `MCP createServer + tools/list` (cold) | **19.31** | 25.53 | 14.97 | 25.53 | Server bootstrap + live `{{AGENTS}}/{{COMMANDS}}/{{SKILLS}}` hydration |
+| `MCP createServer + tools/list` (warm) | **0.15** | 0.2 | 0.13 | 0.2 | Schema hydration with pre-warmed catalog cache |
 
 ---
 

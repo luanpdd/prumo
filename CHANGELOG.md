@@ -1,10 +1,29 @@
 # Changelog
 
-All notable changes to `@luanpdd/kit-mcp`.
+All notable changes to `@luanpdd/prumo` (formerly `@luanpdd/kit-mcp`).
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.47.0] - 2026-12-01
+
+> **Prumo (`@luanpdd/prumo`)** — *"Ele solta o prumo. Nada entorta. Produção aguenta."* / *"Drop the line. Nothing drifts. Production holds."*
+> Rebrand completo de identidade, expansão nativa para 9 hosts/IDEs, hooks de ciclo de vida zero-LLM e suíte determinística de benchmarks com **100% de retrocompatibilidade** para `kit` / `kit-mcp`.
+
+### Added
+
+- **Rebrand canônico para `Prumo` (`@luanpdd/prumo`)** — `docs/BRAND.md` + 8 SVGs vetoriais light/dark auto-contidos em `assets/` (`logo`, `hero-banner`, `architecture`, `packs-grid`), mantendo 100% de compatibilidade com os binários `kit` e `kit-mcp`, lockfiles `.kit-mcp-packs.json`, variáveis `KIT_MCP_*` (+ aliases `PRUMO_*`) e todas as 16 tools MCP.
+- **Manifestos nativos de plugins multi-host (9 hosts suportados)** — `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json` (Claude Code Marketplace), `.codex-plugin/plugin.json` (OpenAI Codex), `gemini-extension.json` (Gemini CLI) e `opencode.json` + `.opencode/plugins/prumo.mjs` (adapter zero-dep V1/V2 para OpenCode); expansão de `src/core/registry.js` e `src/mcp-server/install.js` com targets `opencode` (`merge-opencode-mcp-json`) e `gemini-cli`.
+- **Lifecycle Hooks zero-LLM (`kit/hooks/`)** — `codebase-map.cjs` (mapa determinístico de até 250 arquivos / 3.200 chars para JS/TS/Py/Go/Rust/SQL), `session-activate.cjs` (`SessionStart`), `subagent-guard.cjs` (`SubagentStart`) e `kit/hooks/hooks.json` cross-platform.
+- **Benchmarks determinísticos (`benchmarks/run-eval.mjs`)** — medição reproduzível sem LLM de redução de footprint via Content Packs e stubs `reference` (`-91.5%` kit completo; `-97.6%` pack `core`), latência `p50`/`p95` cold/warm e cobertura de guardrails.
+- **Gate de consistência (`scripts/check-brand-consistency.mjs`)** — verifica paridade de versão semver, integridade JSON, caminhos de hooks/agentes e assets SVG no `prepublishOnly` e no GitHub Actions CI.
+- **Documentação bilíngue e governança** — `README.md` (PT-BR), `i18n/README.en.md` (EN), `INSTALL.md`, `docs/agent-portability.md`, `CONTRIBUTING.md` e `SECURITY.md`.
+
+### Fixed
+
+- **Polimento de catálogo (`kit/{agents,commands,skills}`)** — correção de 22 descrições de frontmatter truncadas e 7 ajustes de snippets técnicos (modelos parametrizados, fallback `SUPABASE_SERVICE_ROLE_KEY`, regex `supabase/functions/`, `await` em helpers de auth/OAuth).
+- **Segurança de dependências runtime** — atualização de `package-lock.json` (`@modelcontextprotocol/sdk` transitivos e `cross-spawn@7.1.2`), zerando vulnerabilidades no `npm audit --omit=dev --audit-level=high`.
 
 ## [1.46.0] - 2026-07-02
 

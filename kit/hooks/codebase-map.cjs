@@ -275,7 +275,7 @@ function extractSqlSymbols(text, out, seen) {
 
 function extractSymbols(filePath, text) {
   if (!text) return [];
-  const ext = path.extname(String(filePath || '')).toLowerCase();
+  const ext = path.posix.extname(normalizeRelPath(filePath)).toLowerCase();
   const lang = EXT_TO_LANG[ext];
   if (!lang) return [];
   const out = [];
@@ -288,9 +288,19 @@ function extractSymbols(filePath, text) {
   return out;
 }
 
+function resolveRootDir(root) {
+  const raw = String(root || process.cwd());
+  const direct = path.resolve(raw);
+  if (fs.existsSync(direct)) return direct;
+  if (process.platform !== 'win32' && raw.includes('\\')) {
+    return path.resolve(raw.replace(/\\/g, '/'));
+  }
+  return direct;
+}
+
 function buildCodebaseMap(root = process.cwd(), opts = {}) {
   try {
-    const resolvedRoot = path.resolve(root);
+    const resolvedRoot = resolveRootDir(root);
     if (!fs.existsSync(resolvedRoot) || !fs.statSync(resolvedRoot).isDirectory()) {
       return '';
     }

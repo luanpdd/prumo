@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "core",
   "name": "Núcleo — Framework de Fases",
-  "version": "1.46.0",
+  "version": "1.47.0",
   "description": "Motor do framework (discutir→planejar→executar→verificar), roadmap/milestone, debugging e mapeamento de codebase. Stack-agnostic. Base obrigatória, sempre instalada.",
   "publisher": "luanpdd",
   "kind": "core",

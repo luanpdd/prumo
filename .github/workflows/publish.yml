@@ -114,6 +114,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME} — kit-mcp" \
+            --title "${GITHUB_REF_NAME} — Prumo" \
             --notes-file "${{ steps.notes.outputs.notes_file }}" \
             --latest

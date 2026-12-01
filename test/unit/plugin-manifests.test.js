@@ -332,5 +332,49 @@ test('checkBrandConsistency passes on real repo and catches drift/broken refs on
     assert.ok(drifted.errors.some((e) => e.includes('missing.svg')));
     assert.ok(drifted.errors.some((e) => e.includes('literal backslash')));
     assert.ok(drifted.errors.some((e) => e.includes('missing.cjs')));
+
+    // Invalid JSON, bad package name/bins/deps, bad plugin names & missing paths, malformed SVG
+    await fs.writeFile(path.join(tmp, 'assets', 'bad.svg'), '<div>not svg</div>\n');
+    await fs.writeFile(path.join(tmp, 'README.md'), '<picture><source srcset="assets/bad.svg"></picture>\n');
+    await fs.writeFile(
+      path.join(tmp, 'package.json'),
+      JSON.stringify({
+        name: '@wrong/pkg',
+        version: 'bad-semver',
+        bin: { prumo: 'bin/missing.js' },
+        dependencies: { a: '1', b: '1', c: '1', d: '1' },
+        optionalDependencies: { e: '1', f: '1', g: '1' },
+      }),
+    );
+    await fs.writeFile(
+      path.join(tmp, '.claude-plugin', 'plugin.json'),
+      JSON.stringify({
+        name: 'wrong',
+        version: '1.47.0',
+        skills: ['kit/skills/'],
+        commands: ['./kit/missing-cmds/'],
+        agents: [],
+        hooks: './kit/hooks/missing-hooks.json',
+        mcpServers: {},
+      }),
+    );
+    await fs.writeFile(
+      path.join(tmp, '.claude-plugin', 'marketplace.json'),
+      JSON.stringify({
+        name: 'prumo',
+        version: '1.47.0',
+        owner: { name: 'luanpdd' },
+        plugins: [{ name: 'prumo', version: '0.0.1', source: './' }],
+      }),
+    );
+    await fs.writeFile(
+      path.join(tmp, '.codex-plugin', 'plugin.json'),
+      JSON.stringify({ name: 'wrong', version: '1.47.0', skills: './missing-skills/' }),
+    );
+    await fs.writeFile(path.join(tmp, 'opencode.json'), '{ invalid json');
+
+    const broken = await checkBrandConsistency(tmp);
+    assert.equal(broken.ok, false);
+    assert.ok(broken.errors.length >= 10, `expected >=10 validation errors, got ${broken.errors.length}`);
   });
 });

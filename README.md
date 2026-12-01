@@ -65,7 +65,7 @@ Todos os números abaixo são gerados pela execução local de [`node benchmarks
   core only (ref stubs)   ····················    2.4%   ▼ 97.6%  (instalação mais enxuta)
 
   Índice sempre ativo CLAUDE.md (core vs all):  2,286 vs 8,209 est. tokens  (▼ 72.2%)
-  MCP tools/list hidratado (quente / frio):     p50 0.18 ms / 20.97 ms      (16/16 tools ≤1024 chars)
+  MCP tools/list hidratado (quente / frio):     p50 0.15 ms / 19.31 ms      (16/16 tools ≤1024 chars)
   cost_tier declarado (agents + skills):        189/189 (100.0%)
   Gate de qualidade de frontmatter:             288/288 (100.0%, 0 violações)
   Gates de arquitetura & segurança:             24 gates (17 blocking, 7 consultivos)
@@ -81,7 +81,7 @@ Todos os números abaixo são gerados pela execução local de [`node benchmarks
 | `all` packs (stubs — padrão) | `reference` | 288 (+2 wf) | 274,984 B (268.5 KiB) | 67,908 | **-91.5%** | 8,209 tok |
 | `core` apenas (stubs) | `reference` | 88 (+1 wf) | 77,145 B (75.3 KiB) | 19,046 | **-97.6%** | 2,286 tok (-72.2%) |
 
-- **Latência real medida** *(snapshot de 15 iterações em Node v26 / `win32-x64`; percentis completos em [`benchmarks/results/latest.md`](benchmarks/results/latest.md))*: `listKit()` em cache TTL de 30s responde em **`p50 0 ms`** (`p95 0.01 ms`; cold `stubsOnly` **`p50 19.55 ms`** vs cold full **`p50 28.42 ms`** — **`1.45x`** mais rápido), filtro de packs `applyPackFilter` em **`p50 14.37 ms`**, `syncTo` dry-run em **`p50 22.93 ms`**, e `MCP tools/list` em **`p50 0.18 ms`** quente (**`20.97 ms`** frio).
+- **Latência real medida** *(snapshot de 15 iterações em Node v26 / `win32-x64`; percentis completos em [`benchmarks/results/latest.md`](benchmarks/results/latest.md))*: `listKit()` em cache TTL de 30s responde em **`p50 0 ms`** (`p95 0.01 ms`; cold `stubsOnly` **`p50 16.22 ms`** vs cold full **`p50 18.44 ms`** — **`1.14x`** mais rápido), filtro de packs `applyPackFilter` em **`p50 14.1 ms`**, `syncTo` dry-run em **`p50 22.04 ms`**, e `MCP tools/list` em **`p50 0.15 ms`** quente (**`19.31 ms`** frio).
 - **Fronteira de honestidade:** bytes, tokens estimados (`Math.ceil(chars / 4)`) e cobertura de gates são 100% determinísticos; reproduza na sua máquina com [`benchmarks/README.md`](benchmarks/README.md).
 
 ---

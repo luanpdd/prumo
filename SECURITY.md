@@ -8,8 +8,8 @@ Prumo runs inside developer workstations and AI coding agents. Because an MCP se
 
 | Version | Supported | Notes |
 |---|---|---|
-| `1.46.x` (latest `1.x`) | Yes | Active development and security patches |
-| `< 1.46.0` | Upgrade to latest `1.x` | Backwards-compatible drop-in upgrade |
+| `1.47.x` (latest `1.x`) | Yes | Active development and security patches |
+| `< 1.47.0` | Upgrade to latest `1.x` | Backwards-compatible drop-in upgrade |
 
 Only install Prumo from official sources:
 

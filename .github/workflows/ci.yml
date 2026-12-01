@@ -201,7 +201,7 @@ jobs:
           # We track failures explicitly via $? and exit at the end.
           set +e +o pipefail
 
-          node --experimental-test-coverage --test test/unit/*.test.js > coverage.txt 2>&1
+          node --experimental-test-coverage --test test/unit/*.test.js test/integration/*.test.js --test-force-exit --test-concurrency=1 > coverage.txt 2>&1
           NODE_EXIT=$?
 
           # Parse "all files" footer row using awk only (single process, no pipes).

@@ -202,9 +202,16 @@ test('codebase-map — non-git fallback skips ignored dirs, prioritizes core dir
       'utf8',
     );
 
-    // Pass Windows-style backslashes explicitly to verify path normalization
+    // Verify native OS path resolution AND Windows-style backslash normalization
+    // (works on win32 natively and on POSIX via resolveRootDir backslash fallback)
+    const nativeMap = buildCodebaseMap(tmp);
     const winStyleRoot = tmp.replace(/\//g, '\\');
     const map = buildCodebaseMap(winStyleRoot);
+    assert.equal(map, nativeMap);
+    assert.deepEqual(
+      extractSymbols('C:\\repo.with.dots\\src\\services\\auth.ts', 'export function winPathFn() {}\n'),
+      ['winPathFn'],
+    );
 
     assert.ok(
       map.startsWith('Codebase map (reuse existing modules before creating new files):\n'),

@@ -63,7 +63,7 @@ Every figure below comes directly from running [`node benchmarks/run-eval.mjs`](
   core only (ref stubs)   ····················    2.4%   ▼ 97.6%  (leanest install)
 
   Always-on CLAUDE.md index (core vs all):  2,286 vs 8,209 est. tokens  (▼ 72.2%)
-  MCP tools/list hydration (warm / cold):   p50 0.18 ms / 20.97 ms      (16/16 tools ≤1024 chars)
+  MCP tools/list hydration (warm / cold):   p50 0.15 ms / 19.31 ms      (16/16 tools ≤1024 chars)
   cost_tier declared (agents + skills):     189/189 (100.0%)
   Frontmatter quality gate pass rate:       288/288 (100.0%, 0 violations)
   Workflow & security gates shipped:        24 gates (17 blocking, 7 consultive)
@@ -79,7 +79,7 @@ Every figure below comes directly from running [`node benchmarks/run-eval.mjs`](
 | `all` packs (reference stubs — default) | `reference` | 288 (+2 wf) | 274,984 B (268.5 KiB) | 67,908 | **-91.5%** | 8,209 tok |
 | `core` only (reference stubs) | `reference` | 88 (+1 wf) | 77,145 B (75.3 KiB) | 19,046 | **-97.6%** | 2,286 tok (-72.2%) |
 
-- **Measured cold/warm latency** *(15-iteration local snapshot on Node v26 / `win32-x64`; full table in [`benchmarks/results/latest.md`](../benchmarks/results/latest.md))*: warm `listKit()` (30s TTL cache) resolves in **`p50 0 ms`** (`p95 0.01 ms`; cold `stubsOnly` **`p50 19.55 ms`** vs cold full **`p50 28.42 ms`** — **`1.45x`** faster), cold `applyPackFilter` in **`p50 14.37 ms`**, cold `syncTo` dry-run in **`p50 22.93 ms`**, and `MCP createServer + tools/list` in **`p50 0.18 ms`** warm (**`20.97 ms`** cold).
+- **Measured cold/warm latency** *(15-iteration local snapshot on Node v26 / `win32-x64`; full table in [`benchmarks/results/latest.md`](../benchmarks/results/latest.md))*: warm `listKit()` (30s TTL cache) resolves in **`p50 0 ms`** (`p95 0.01 ms`; cold `stubsOnly` **`p50 16.22 ms`** vs cold full **`p50 18.44 ms`** — **`1.14x`** faster), cold `applyPackFilter` in **`p50 14.1 ms`**, cold `syncTo` dry-run in **`p50 22.04 ms`**, and `MCP createServer + tools/list` in **`p50 0.15 ms`** warm (**`19.31 ms`** cold).
 - **Honesty boundary:** byte counts, `Math.ceil(chars / 4)` token estimates, and guardrail pass rates are 100% deterministic across OSes. Reproduce everything locally via [`benchmarks/README.md`](../benchmarks/README.md).
 
 ---
