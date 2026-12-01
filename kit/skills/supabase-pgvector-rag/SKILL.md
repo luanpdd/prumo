@@ -144,10 +144,11 @@ import OpenAI from 'npm:openai@4'
 Deno.serve(async (req) => {
   const { user_id, document } = await req.json()
   const openai = new OpenAI({ apiKey: Deno.env.get('OPENAI_API_KEY') })
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)['default']
-  )
+  // PT-BR: service role no worker de ingestão (RLS filtra na busca match_documents)
+  const serviceKey = Deno.env.get('SUPABASE_SECRET_KEYS')
+    ? JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)['default']
+    : Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
 
   // PT-BR: chunk em pedaços de ~400 tokens com overlap 20%
   const chunks = chunkText(document, { size: 400, overlap: 80 })

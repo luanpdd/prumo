@@ -1,7 +1,7 @@
 ---
 name: escolha-modelo-consistencia
 cost_tier: leve
-description: Guia modelo de consistência em Supabase/Postgres — árvore de decisão linearizabilidade vs causal vs eventual, UNIQUE constraint anti-race, transactional outbox, sagas e CAP/PACELC. Use ao
+description: Guia modelo de consistência em Supabase/Postgres — árvore linearizabilidade vs causal vs eventual, UNIQUE anti-race, transactional outbox, sagas e CAP/PACELC para escrita concorrente.
 ---
 
 # Escolha de Modelo de Consistência — Decision Tree + Patterns Postgres

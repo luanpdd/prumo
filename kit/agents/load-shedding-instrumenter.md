@@ -2,7 +2,7 @@
 name: load-shedding-instrumenter
 cost_tier: leve
 tier: specialized
-description: Aplica 5 patches de load shedding em Edge Functions e handlers HTTP — concurrency limit + 503, deadline-aware, queue bound, rate limit e slow start. Use ao detectar saturação em serviço
+description: Aplica 5 patches de load shedding em Edge Functions e handlers HTTP — concurrency limit + 503, deadline-aware, queue bound, rate limit e slow start. Use sob risco de sobrecarga.
 tools: Read, Write, Edit, Bash, Grep, Glob
 color: orange
 ---

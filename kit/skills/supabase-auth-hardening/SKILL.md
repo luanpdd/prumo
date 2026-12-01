@@ -1,7 +1,7 @@
 ---
 name: supabase-auth-hardening
 cost_tier: leve
-description: Configura hardening de auth Supabase — SMTP customizado, email templates, redirect URLs seguras, rate limits, CAPTCHA (hCaptcha/Turnstile), senha forte e audit logs. Use ao endurecer auth em
+description: Configura hardening de auth Supabase — SMTP customizado, email templates, redirect URLs seguras, rate limits, CAPTCHA (hCaptcha/Turnstile), senha forte e audit logs para produção.
 ---
 
 # Supabase — Hardening de Autenticação (Config, SMTP, Rate Limits, CAPTCHA)

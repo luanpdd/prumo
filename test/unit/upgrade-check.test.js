@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { __test, getLocalVersion } from '../../src/cli/upgrade-check.js';
 
-const { compareVersions, PACKAGE_NAME, CHECK_TTL_MS } = __test;
+const { compareVersions, PACKAGE_NAME, LEGACY_PACKAGE_NAME, CHECK_TTL_MS } = __test;
 
 test('compareVersions — equal returns 0', () => {
   assert.equal(compareVersions('1.5.3', '1.5.3'), 0);
@@ -28,8 +28,9 @@ test('compareVersions — handles missing components as 0', () => {
   assert.equal(compareVersions('2', '2.0.0'), 0);
 });
 
-test('PACKAGE_NAME points at the right scoped package', () => {
-  assert.equal(PACKAGE_NAME, '@luanpdd/kit-mcp');
+test('PACKAGE_NAME points at the right scoped package (with legacy alias preserved)', () => {
+  assert.equal(PACKAGE_NAME, '@luanpdd/prumo');
+  assert.equal(LEGACY_PACKAGE_NAME, '@luanpdd/kit-mcp');
 });
 
 test('CHECK_TTL_MS is 24 hours', () => {

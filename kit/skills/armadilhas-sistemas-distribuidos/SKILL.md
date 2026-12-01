@@ -1,7 +1,7 @@
 ---
 name: armadilhas-sistemas-distribuidos
 cost_tier: leve
-description: Evita 5 armadilhas — clock skew (now() vs clock_timestamp()), fencing tokens, GC pause, falhas parciais e modelos de sistema. Use ao desenhar TTL, lease ou distributed lock em Supabase/Edge
+description: Evita 5 armadilhas — clock skew (now() vs clock_timestamp()), fencing tokens, GC pause, falhas parciais e modelos de sistema. Use ao desenhar TTL, lease ou lock em Supabase e Edge Functions.
 ---
 
 # Armadilhas de Sistemas Distribuídos — Clock Skew, Fencing Tokens, GC Pause, Falhas Parciais, Modelos de Sistema

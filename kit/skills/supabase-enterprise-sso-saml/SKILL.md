@@ -325,7 +325,8 @@ create policy "Tenant SSO só vê sua própria organização" on public.organiza
     sso_provider_id = (auth.jwt()#>>'{amr,0,provider}')::uuid
   );
 
--- política permissiva para leitura
+-- política permissiva base obrigatória (Postgres combina PERMISSIVE com RESTRICTIVE via AND;
+-- sem pelo menos 1 PERMISSIVE, RLS bloqueia tudo; a RESTRICTIVE acima impõe o filtro de tenant)
 create policy "Usuários autenticados podem ler config da org" on public.organization_settings
   as permissive
   for select

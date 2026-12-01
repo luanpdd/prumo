@@ -2,7 +2,7 @@
 name: org-onboarding-implementer
 cost_tier: pesado
 tier: specialized
-description: Materializa fluxo signup→org→admin→setup wizard — migration SQL atômica + Edge Function wizard async via Suíte Supabase. Use ao implementar onboarding B2B multi-tenant. (pesado — despacha
+description: Materializa fluxo signup→org→admin→setup wizard — migration SQL atômica + Edge Function wizard async via Suíte Supabase. Use ao implementar onboarding B2B multi-tenant. (pesado)
 tools: Read, Write, Edit, Bash, Grep, Glob, Task, AskUserQuestion
 color: green
 ---

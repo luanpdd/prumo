@@ -1,0 +1,44 @@
+{
+  "name": "prumo",
+  "version": "1.46.0",
+  "description": "Put your AI coding agent dead plumb: 288 production blueprints (Supabase, SRE, Legacy, UI), modular Content Packs, lifecycle hooks, and 24 deterministic gates.",
+  "author": {
+    "name": "luanpdd",
+    "url": "https://github.com/luanpdd"
+  },
+  "homepage": "https://github.com/luanpdd/prumo",
+  "repository": "https://github.com/luanpdd/prumo",
+  "license": "MIT",
+  "keywords": [
+    "prumo",
+    "mcp",
+    "supabase",
+    "sre",
+    "legacy-code",
+    "observability",
+    "skills"
+  ],
+  "skills": "./kit/skills/",
+  "hooks": "./kit/hooks/hooks.json",
+  "interface": {
+    "displayName": "Prumo",
+    "shortDescription": "Drop the line. Nothing drifts. Production holds.",
+    "longDescription": "Modular production engineering harness: 288 battle-tested blueprints (Supabase, SRE, Legacy, UI), zero-LLM codebase mapping, modular Content Packs, and 24 deterministic gates.",
+    "developerName": "luanpdd",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions",
+      "Lifecycle hooks",
+      "MCP server"
+    ],
+    "websiteURL": "https://github.com/luanpdd/prumo",
+    "defaultPrompt": [
+      "Audit this Supabase schema and RLS policies for multi-tenant isolation.",
+      "Write characterization tests before refactoring this legacy module.",
+      "Instrument this service with OpenTelemetry four golden signals and event-based SLOs."
+    ],
+    "brandColor": "#C2541A",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

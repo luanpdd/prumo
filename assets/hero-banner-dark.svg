@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="hero-dark-title hero-dark-desc">
+  <title id="hero-dark-title">Prumo — Production Engineering Harness for AI Agents</title>
+  <desc id="hero-dark-desc">Dark-mode architectural blueprint overview of Prumo: 288 curated engineering blueprints across 6 modular Content Packs, 10-layer Supabase armor, zero-LLM codebase map hooks, 9 native agent &amp; IDE integrations, and at most 6 runtime dependencies.</desc>
+
+  <defs>
+    <pattern id="grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#2B3342" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Blueprint Sheet -->
+  <rect x="4" y="4" width="952" height="432" rx="16" fill="#0E1116" stroke="#2B3342" stroke-width="1.5"/>
+  <rect x="16" y="16" width="928" height="408" rx="10" fill="url(#grid-dark)" stroke="#2B3342" stroke-width="1"/>
+
+  <!-- Left Main Surface Backing for Crisp Text Readability -->
+  <rect x="28" y="28" width="532" height="384" rx="8" fill="#0E1116" opacity="0.92"/>
+
+  <!-- Left Narrative Column -->
+  <g transform="translate(48, 66)">
+    <text x="0" y="28" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-1.1" fill="#F4F1EA">Drop the line.</text>
+    <text x="0" y="72" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-1.1" fill="#F4F1EA">Nothing drifts<tspan fill="#E8863A">.</tspan></text>
+
+    <text x="0" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#9BA4B4">Ele solta o prumo. Nada entorta. Produ&#231;&#227;o aguenta.</text>
+
+    <text x="0" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F1EA">288 blueprints distilled from Kleppmann, Feathers, Google SRE,</text>
+    <text x="0" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F1EA">and official Supabase docs &#8212; shipped as modular packs &amp; MCP.</text>
+
+    <!-- Terminal Command Well -->
+    <g transform="translate(0, 200)">
+      <rect x="0" y="0" width="484" height="54" rx="8" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+      <circle cx="20" cy="27" r="4" fill="#E8863A"/>
+      <text x="36" y="32" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="600" fill="#F4F1EA"><tspan fill="#DFB04B">$</tspan> npx -y @luanpdd/prumo init</text>
+      <rect x="404" y="14" width="66" height="26" rx="5" fill="#1D232E" stroke="#2B3342" stroke-width="1"/>
+      <text x="437" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" fill="#9BA4B4">0-conf</text>
+    </g>
+
+    <!-- Bottom Ledger Metrics -->
+    <g transform="translate(0, 282)">
+      <line x1="0" y1="0" x2="484" y2="0" stroke="#2B3342" stroke-width="1"/>
+      <text x="0" y="26" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#F4F1EA">86 <tspan fill="#9BA4B4" font-weight="500">agents</tspan></text>
+      <text x="98" y="26" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#F4F1EA">99 <tspan fill="#9BA4B4" font-weight="500">commands</tspan></text>
+      <text x="218" y="26" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#F4F1EA">103 <tspan fill="#9BA4B4" font-weight="500">skills</tspan></text>
+      <text x="322" y="26" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#47C47B">24 <tspan fill="#9BA4B4" font-weight="500">gates</tspan></text>
+      <text x="408" y="26" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#E8863A">&lt;=6 <tspan fill="#9BA4B4" font-weight="500">deps</tspan></text>
+
+      <text x="0" y="52" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="500" fill="#9BA4B4">CLI: prumo &#183; prumo-mcp  (100% compat: kit &#183; kit-mcp)</text>
+    </g>
+  </g>
+
+  <!-- Vertical Plumb-Line Structural Axis (x = 584) -->
+  <g transform="translate(584, 0)">
+    <line x1="-14" y1="36" x2="14" y2="36" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="36" x2="0" y2="334" stroke="#F4F1EA" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.3"/>
+    <line x1="0" y1="36" x2="0" y2="296" stroke="#E8863A" stroke-width="1.75"/>
+    <!-- Suspended Brass Plumb Weight -->
+    <rect x="-6" y="294" width="12" height="5" rx="1.5" fill="#DFB04B"/>
+    <polygon points="-13,301 13,301 13,309 0,331 -13,309" fill="#E8863A"/>
+    <polygon points="0,301 13,301 13,309 0,331" fill="#C2541A"/>
+    <!-- Datum Target -->
+    <circle cx="0" cy="356" r="9" fill="none" stroke="#DFB04B" stroke-width="1.25"/>
+    <circle cx="0" cy="356" r="3" fill="#E8863A"/>
+    <line x1="-16" y1="356" x2="16" y2="356" stroke="#DFB04B" stroke-width="1.25"/>
+    <text x="0" y="382" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="#DFB04B">0.00&#176; TRUE</text>
+  </g>
+
+  <!-- Right Engineering Specification Ledger -->
+  <g transform="translate(618, 36)">
+    <rect x="0" y="0" width="310" height="368" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+
+    <!-- Spec Row 1: Modular Content Packs -->
+    <g transform="translate(20, 22)">
+      <circle cx="5" cy="7" r="3.5" fill="#E8863A"/>
+      <text x="16" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">Modular Content Packs</text>
+      <text x="16" y="30" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="500" fill="#9BA4B4">core &#183; supabase &#183; observability &#183; legacy &#183; ui</text>
+      <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Project only what your stack actually ships.</text>
+    </g>
+    <line x1="20" y1="86" x2="290" y2="86" stroke="#2B3342" stroke-width="1"/>
+
+    <!-- Spec Row 2: 10-Layer Supabase Armor -->
+    <g transform="translate(20, 98)">
+      <circle cx="5" cy="7" r="3.5" fill="#E8863A"/>
+      <text x="16" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">10-Layer Supabase Armor</text>
+      <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">RLS, column grants, JWT claims, PG roles,</text>
+      <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">append-only audit logs, LGPD &amp; branching.</text>
+    </g>
+    <line x1="20" y1="158" x2="290" y2="158" stroke="#2B3342" stroke-width="1"/>
+
+    <!-- Spec Row 3: Zero-LLM Codebase Map -->
+    <g transform="translate(20, 170)">
+      <circle cx="5" cy="7" r="3.5" fill="#DFB04B"/>
+      <text x="16" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">Zero-LLM Codebase Map</text>
+      <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Fast deterministic symbol &amp; route index</text>
+      <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">via SessionStart &amp; SubagentStart hooks.</text>
+    </g>
+    <line x1="20" y1="230" x2="290" y2="230" stroke="#2B3342" stroke-width="1"/>
+
+    <!-- Spec Row 4: Multi-IDE Native Plugins -->
+    <g transform="translate(20, 242)">
+      <circle cx="5" cy="7" r="3.5" fill="#DFB04B"/>
+      <text x="16" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">9 Native Agent &amp; IDE Hosts</text>
+      <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Claude Code, Cursor, Codex, Antigravity,</text>
+      <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Windsurf, Copilot, OpenCode, Gemini &amp; Trae.</text>
+    </g>
+    <line x1="20" y1="302" x2="290" y2="302" stroke="#2B3342" stroke-width="1"/>
+
+    <!-- Spec Row 5: <= 6 Runtime Deps & Cost -->
+    <g transform="translate(20, 314)">
+      <circle cx="5" cy="7" r="3.5" fill="#47C47B"/>
+      <text x="16" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">&lt;= 6 Runtime Deps &#183; Cost Meter</text>
+      <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">3 core + 3 optional deps, live USD statusline.</text>
+    </g>
+  </g>
+</svg>

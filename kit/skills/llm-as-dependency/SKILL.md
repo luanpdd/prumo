@@ -113,12 +113,15 @@ class OpenAIAdapter implements LLMProvider {
 }
 
 class AnthropicAdapter implements LLMProvider {
-  constructor(private client: Anthropic) {}
+  constructor(
+    private client: Anthropic,
+    private model = process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-5-20250929',
+  ) {}
 
   async generate(input: GenerateInput): Promise<GenerateResult> {
     try {
       const r = await this.client.messages.create({
-        model: 'claude-opus-4-7',
+        model: this.model,
         max_tokens: input.maxTokens,
         temperature: input.temperature ?? 0,
         system: input.systemPrompt,

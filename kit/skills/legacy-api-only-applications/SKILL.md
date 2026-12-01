@@ -1,7 +1,7 @@
 ---
 name: legacy-api-only-applications
 cost_tier: leve
-description: Adapter pattern e anti-corruption layer para código API-only (cap 15 Feathers). Use ao acoplar Supabase Edge Functions a Stripe, OpenAI ou qualquer vendor — interface mínima + fake adapter
+description: Adapter pattern e anti-corruption layer para código API-only (cap 15 Feathers). Use ao acoplar Supabase Edge Functions a Stripe, OpenAI ou vendors externos com interface mínima + fake adapter.
 ---
 
 # Legacy — API-Only Applications
@@ -156,10 +156,13 @@ class OpenAIAdapter implements LLMProvider {
 }
 
 class AnthropicAdapter implements LLMProvider {
-  constructor(private client: Anthropic) {}
+  constructor(
+    private client: Anthropic,
+    private model = process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-5-20250929',
+  ) {}
   async generate(input: GenerateInput): Promise<GenerateResult> {
     const r = await this.client.messages.create({
-      model: 'claude-opus-4-7',
+      model: this.model,
       messages: [{ role: 'user', content: input.prompt }],
       max_tokens: input.maxTokens,
       temperature: input.temperature ?? 0,

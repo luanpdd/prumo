@@ -2,7 +2,7 @@
 name: supabase-mfa-implementer
 cost_tier: medio
 tier: specialized
-description: Materializa MFA em Supabase — componentes React EnrollMFA/UnenrollMFA + AAL check + RLS RESTRICTIVE com aal2. Use ao implementar TOTP/phone enforcement (todos/novos/opt-in). Evita 5 falhas criticas
+description: Materializa MFA em Supabase — componentes React EnrollMFA/UnenrollMFA + AAL check + RLS RESTRICTIVE com aal2. Use para TOTP/phone enforcement (todos/novos/opt-in) sem falhas críticas.
 tools: Read, Write, Edit, Bash, Grep, Glob, Task, mcp__supabase__execute_sql, mcp__supabase__apply_migration
 color: red
 ---

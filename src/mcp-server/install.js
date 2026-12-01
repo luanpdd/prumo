@@ -37,6 +37,9 @@ export async function installMcp(targetId, opts = {}) {
   if (target.mcpConfig.strategy === 'merge-mcpServers-json') {
     return await mergeJson(configPath, target.mcpConfig.userKey ?? 'mcpServers', name, entry, { dryRun, force, target: targetId });
   }
+  if (target.mcpConfig.strategy === 'merge-opencode-mcp-json') {
+    return await mergeOpenCodeJson(configPath, target.mcpConfig.userKey ?? 'mcp', name, entry, { dryRun, force, target: targetId });
+  }
   if (target.mcpConfig.strategy === 'append-toml-snippet') {
     return await appendToml(configPath, name, entry, { dryRun, force, target: targetId });
   }
@@ -52,17 +55,17 @@ export function listInstallTargets() {
 function buildServerEntry(opts) {
   // Three modes:
   //   via=local (default) — point at this clone's bin/mcp.js with the running node
-  //   via=npx             — `npx -y @luanpdd/kit-mcp` (portable, works on any machine after publish)
-  //   via=global          — `kit-mcp` (assumes user has `npm install -g @luanpdd/kit-mcp`)
+  //   via=npx             — `npx -y @luanpdd/prumo` (also accepts legacy @luanpdd/kit-mcp via --pkg)
+  //   via=global          — `kit-mcp` (installed alongside `prumo-mcp` on `npm i -g @luanpdd/prumo`)
   // Override anything with explicit --command / --args.
   const via = opts.via ?? 'local';
   let command, args;
 
   if (via === 'npx') {
     command = 'npx';
-    args = ['-y', opts.pkg ?? '@luanpdd/kit-mcp'];
+    args = ['-y', opts.pkg ?? '@luanpdd/prumo'];
   } else if (via === 'global') {
-    command = 'kit-mcp';
+    command = opts.name === 'prumo' ? 'prumo-mcp' : 'kit-mcp';
     args = [];
   } else {
     command = process.execPath;
@@ -114,6 +117,40 @@ async function mergeJson(filePath, key, name, entry, { dryRun, force, target }) 
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.writeFile(filePath, JSON.stringify(json, null, 2) + '\n', 'utf8');
   return { ok: true, target, configPath: filePath, name, entry };
+}
+
+async function mergeOpenCodeJson(filePath, key, name, entry, { dryRun, force, target }) {
+  let json = {};
+  try {
+    const raw = await fs.readFile(filePath, 'utf8');
+    json = JSON.parse(raw);
+  } catch (e) {
+    if (e.code !== 'ENOENT') {
+      return { ok: false, target, reason: `Failed to parse existing config at ${filePath}: ${e.message}` };
+    }
+  }
+  json.$schema ??= 'https://opencode.ai/config.json';
+  json[key] ??= {};
+  if (json[key][name] && !force) {
+    return {
+      ok: false, target, configPath: filePath,
+      reason: `An MCP server named "${name}" already exists in ${filePath}. Re-run with --force to replace, or pass --name <other>.`,
+    };
+  }
+  const ocEntry = {
+    type: 'local',
+    command: [entry.command, ...(entry.args ?? [])],
+    enabled: true,
+  };
+  if (Object.keys(entry.env || {}).length > 0) ocEntry.environment = entry.env;
+  json[key][name] = ocEntry;
+
+  if (dryRun) {
+    return { ok: true, target, configPath: filePath, dryRun: true, preview: json };
+  }
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, JSON.stringify(json, null, 2) + '\n', 'utf8');
+  return { ok: true, target, configPath: filePath, name, entry: ocEntry };
 }
 
 async function appendToml(filePath, name, entry, { dryRun, target }) {

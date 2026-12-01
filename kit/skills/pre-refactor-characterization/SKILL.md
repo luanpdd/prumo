@@ -50,7 +50,7 @@ SE change_kind != refactor → PASS (gate só roda em refactor)
 SE change_kind == refactor →
   Coletar evidências:
     - line_count = wc -l <file>
-    - has_external_contract = file matches /webhook|edge-function|public-api/ OR caller é fora do repo
+    - has_external_contract = file matches /supabase\/functions\/|webhook|edge-function|public-api/ OR caller é fora do repo
     - current_coverage = parse coverage report
     - has_existing_characterization = check tests/characterization/<file>/
 
@@ -79,7 +79,7 @@ LINES=$(wc -l < "$FILE" 2>/dev/null || echo 0)
 EXTERNAL_CONTRACT=false
 
 # heurística de contrato externo
-if echo "$FILE" | grep -qE "(webhook|edge.?function|api/v[0-9]|public/|integration/)" ; then
+if echo "$FILE" | grep -qE "(supabase/functions/|webhook|edge.?function|api/v[0-9]|pages/api/|public/|integrations?/)" ; then
   EXTERNAL_CONTRACT=true
 fi
 

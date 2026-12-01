@@ -18,6 +18,14 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
+// Brand alias bridge (docs/BRAND.md §2.3): accept PRUMO_* env vars while keeping
+// KIT_MCP_* canonical across all core/ui modules.
+for (const k of ['KIT_ROOT', 'NO_UI', 'NO_BROWSER', 'LOG_DIR', 'LOG_RETENTION_DAYS', 'INSPECT', 'NOTIFY', 'STATUSLINE_FORMAT', 'SYNC_BATCH_SIZE', 'FORCE_FULL_SYNC', 'SKIP_MANIFEST_CHECK']) {
+  if (process.env[`PRUMO_${k}`] !== undefined && process.env[`KIT_MCP_${k}`] === undefined) {
+    process.env[`KIT_MCP_${k}`] = process.env[`PRUMO_${k}`];
+  }
+}
+
 import { listKit, searchKit, findItem, BUNDLED_KIT_ROOT } from '../core/kit.js';
 import { listTargets } from '../core/registry.js';
 import { syncTo, statusOf, removeFrom, summarize } from '../core/sync.js';
@@ -143,7 +151,7 @@ const TOOLS = [
   },
   {
     name: 'install',
-    description: 'Register this kit-mcp server into an IDE\'s MCP config (Claude/Cursor/Codex/Antigravity/Windsurf).',
+    description: 'Register this Prumo (kit-mcp) server into an IDE\'s MCP config (Claude/Cursor/Codex/Antigravity/Windsurf/OpenCode/Gemini CLI).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -152,7 +160,7 @@ const TOOLS = [
         scope:       { type: 'string', enum: ['user', 'project'], description: 'Default: user' },
         name:        { type: 'string', description: 'Server name in the IDE config. Default: kit' },
         via:         { type: 'string', enum: ['local', 'npx', 'global'], description: 'How the IDE will invoke the server. Default: local (this clone)' },
-        pkg:         { type: 'string', description: 'npm package name (only with via=npx). Default: @luanpdd/kit-mcp' },
+        pkg:         { type: 'string', description: 'npm package name (only with via=npx). Default: @luanpdd/prumo' },
         force:       { type: 'boolean', description: 'Overwrite existing entry with same name' },
         projectRoot: { type: 'string' },
       },

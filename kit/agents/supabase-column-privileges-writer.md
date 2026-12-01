@@ -2,7 +2,7 @@
 name: supabase-column-privileges-writer
 cost_tier: leve
 tier: specialized
-description: Gera SQL REVOKE + GRANT column-level para Supabase quando compliance LGPD/GDPR exige restrição por coluna sensível no banco. Use só se RLS row-level não atender; retorna verdict REWRITE se o caso
+description: Gera SQL REVOKE + GRANT column-level no Supabase para LGPD/GDPR em colunas sensíveis. Use só se RLS row-level não bastar; retorna REWRITE se dedicated role table resolver melhor.
 tools: Read, Write, Edit, Bash, Grep, Glob, Task, mcp__supabase__execute_sql, mcp__supabase__list_tables
 color: red
 ---

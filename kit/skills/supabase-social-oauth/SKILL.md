@@ -244,7 +244,7 @@ O nonce previne ataques de replay. Enviar o hash SHA-256 para o provider, e o va
 
 ```ts
 // Gerar nonce criptograficamente seguro
-function generateNonce(): { raw: string; hashed: string } {
+async function generateNonce(): Promise<{ raw: string; hashed: string }> {
   const array = new Uint8Array(32)
   crypto.getRandomValues(array)
   const raw = btoa(String.fromCharCode(...array))
@@ -252,10 +252,9 @@ function generateNonce(): { raw: string; hashed: string } {
   // Hash SHA-256 para o provider (Google/Apple recebe o hash)
   const encoder = new TextEncoder()
   const data = encoder.encode(raw)
-  return crypto.subtle.digest('SHA-256', data).then(hash => {
-    const hashed = btoa(String.fromCharCode(...new Uint8Array(hash)))
-    return { raw, hashed }
-  }) as any
+  const hash = await crypto.subtle.digest('SHA-256', data)
+  const hashed = btoa(String.fromCharCode(...new Uint8Array(hash)))
+  return { raw, hashed }
 }
 
 // Uso
@@ -277,8 +276,8 @@ const supabase = createBrowserClient(
 )
 
 // Inicializar Google Identity Services
-function initializeGoogleOneTap() {
-  const { raw: nonceRaw, hashed: nonceHashed } = /* generateNonce() */ {}
+async function initializeGoogleOneTap() {
+  const { raw: nonceRaw, hashed: nonceHashed } = await generateNonce()
 
   window.google.accounts.id.initialize({
     client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!,

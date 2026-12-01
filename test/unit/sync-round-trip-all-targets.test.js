@@ -25,7 +25,7 @@ import { syncTo, removeFrom } from '../../src/core/sync.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLE_KIT = path.resolve(__dirname, '../fixtures/sample-kit');
 
-const ALL_IDS = ['claude-code', 'cursor', 'codex', 'copilot', 'windsurf', 'antigravity', 'trae'];
+const ALL_IDS = ['claude-code', 'cursor', 'codex', 'copilot', 'windsurf', 'antigravity', 'trae', 'opencode', 'gemini-cli'];
 
 async function withTmpDir(fn) {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'kit-mcp-rt-'));

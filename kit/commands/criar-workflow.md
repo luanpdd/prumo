@@ -1,6 +1,6 @@
 ---
 name: criar-workflow
-description: Gera um Dynamic Workflow customizado pro teu projeto. Pergunta o padrao de harness (6 opcoes), eliciaa params especificos, compoe reusando agents/skills do kit, materializa em .claude/workflows/.
+description: Gera um Dynamic Workflow customizado pro teu projeto. Pergunta o padrao de harness (6 opcoes), elicita params especificos, compoe reusando agents/skills do kit e salva em .claude/workflows/.
 argument-hint: "<descricao livre em portugues do que voce quer auditar/automatizar>"
 allowed-tools:
   - Read

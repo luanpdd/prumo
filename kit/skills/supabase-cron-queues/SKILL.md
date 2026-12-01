@@ -91,10 +91,10 @@ select cron.schedule(
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 Deno.serve(async () => {
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)['default']
-  )
+  const serviceKey = Deno.env.get('SUPABASE_SECRET_KEYS')
+    ? JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)['default']
+    : Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
 
   // PT-BR: pegar até 10 mensagens com visibility timeout 30s
   const { data: msgs, error } = await supabase.rpc('pgmq_read', {

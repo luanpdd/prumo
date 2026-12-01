@@ -78,8 +78,8 @@ test('sync targets returns target list with capability flags', () => {
   assert.equal(r.status, 0, r.stderr);
   const targets = JSON.parse(r.stdout);
   assert.ok(Array.isArray(targets));
-  // 7 IDEs in registry (registry.test.js verifies this)
-  assert.equal(targets.length, 7);
+  // 9 IDEs in registry (registry.test.js verifies this)
+  assert.equal(targets.length, 9);
 });
 
 test('install dry-run claude-code emits ok=true preview', () => {
@@ -93,11 +93,11 @@ test('install dry-run claude-code emits ok=true preview', () => {
   assert.equal(result.dryRun, true);
 });
 
-test('install targets returns the 5 IDEs with mcpConfig', () => {
+test('install targets returns the 7 IDEs with mcpConfig', () => {
   const r = runCLI(['--json', 'install', 'targets']);
   assert.equal(r.status, 0, r.stderr);
   const arr = JSON.parse(r.stdout);
-  assert.equal(arr.length, 5);
+  assert.equal(arr.length, 7);
 });
 
 test('gates list returns gate registry as JSON array', () => {

@@ -2,7 +2,7 @@
 name: supabase-realtime-implementer
 cost_tier: medio
 tier: specialized
-description: Gera as 3 layers Realtime Supabase — RLS sobre realtime.messages, trigger DB (broadcast_changes ou send) e client subscribe com removeChannel cleanup. Use ao implementar chat, presence ou live
+description: Gera as 3 layers Realtime Supabase — RLS sobre realtime.messages, trigger DB (broadcast_changes ou send) e client subscribe com removeChannel cleanup para chat, presence e live UI.
 tools: Read, Write, Edit, Bash, Grep, Glob, mcp__supabase__execute_sql
 color: magenta
 ---

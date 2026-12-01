@@ -1,7 +1,7 @@
 ---
 name: crm-lead-pipeline-patterns
 cost_tier: leve
-description: Entrega patterns CRM lead pipeline multi-tenant — tabela leads, trigger BEFORE UPDATE valida 6 stages canônicos, ownership transfer com audit log e dedup. Use ao implementar pipeline em Supabase
+description: Entrega patterns CRM lead pipeline multi-tenant — tabela leads, trigger BEFORE UPDATE valida 6 stages canônicos, ownership transfer com audit log e dedup. Use em pipeline B2B Supabase.
 ---
 
 # CRM Lead Pipeline — Patterns Canônicos

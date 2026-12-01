@@ -115,6 +115,29 @@ export const TARGETS = {
     workflows: null,
     mcpConfig: null,
   },
+  'opencode': {
+    label: 'OpenCode',
+    stateDir: '.opencode',
+    rules:    { path: 'AGENTS.md',                         mode: 'single' },
+    agents:   null,
+    commands: { path: '.opencode/command/',                mode: 'multi',     extension: '.md' },
+    skills:   { path: '.opencode/skills/',                 mode: 'multi-dir' },
+    workflows: null,
+    mcpConfig:{ path: 'opencode.json',                     strategy: 'merge-opencode-mcp-json',
+                userPath: '~/.config/opencode/opencode.json', userKey: 'mcp' },
+  },
+  'gemini-cli': {
+    label: 'Gemini CLI',
+    stateDir: '.gemini',
+    rules:    { path: 'GEMINI.md',                         mode: 'single' },
+    agents:   null,
+    // Gemini CLI custom commands require .toml; Agent Skills load markdown SKILL.md natively.
+    commands: null,
+    skills:   { path: '.gemini/skills/',                   mode: 'multi-dir' },
+    workflows: null,
+    mcpConfig:{ path: '.gemini/settings.json',             strategy: 'merge-mcpServers-json',
+                userPath: '~/.gemini/settings.json',       userKey: 'mcpServers' },
+  },
 };
 
 export function listTargets() {

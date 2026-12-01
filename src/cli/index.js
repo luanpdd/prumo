@@ -46,6 +46,14 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 
+// Brand alias bridge (docs/BRAND.md §2.3): accept PRUMO_* env vars while keeping
+// KIT_MCP_* canonical across all core/ui modules.
+for (const k of ['KIT_ROOT', 'NO_UI', 'NO_BROWSER', 'LOG_DIR', 'LOG_RETENTION_DAYS', 'INSPECT', 'NOTIFY', 'STATUSLINE_FORMAT', 'SYNC_BATCH_SIZE', 'FORCE_FULL_SYNC', 'SKIP_MANIFEST_CHECK']) {
+  if (process.env[`PRUMO_${k}`] !== undefined && process.env[`KIT_MCP_${k}`] === undefined) {
+    process.env[`KIT_MCP_${k}`] = process.env[`PRUMO_${k}`];
+  }
+}
+
 // Read package.json version at boot so `--version` is always accurate. Falls
 // back to a string if the file lookup fails (e.g. unusual install layout).
 function readPkgVersion() {
@@ -58,11 +66,13 @@ function readPkgVersion() {
   }
 }
 
+const invokedBin = path.basename(process.argv[1] || '', '.js') === 'kit' ? 'kit' : 'prumo';
+
 const program = new Command()
-  .name('kit')
-  .description('Personal kit (agents/commands/skills) — CLI mirror of the kit-mcp server.')
+  .name(invokedBin)
+  .description('Prumo — Drop the line. Nothing drifts. Production holds. (CLI mirror of prumo-mcp / kit-mcp)')
   .version(readPkgVersion())
-  .option('--kit-root <path>', 'Override the kit root (default: bundled example kit, or KIT_MCP_KIT_ROOT env)')
+  .option('--kit-root <path>', 'Override the kit root (default: bundled kit, or PRUMO_KIT_ROOT / KIT_MCP_KIT_ROOT env)')
   .option('--json', 'Output JSON to stdout (machine-readable, restores pre-1.1 default)')
   .option('--no-ui', 'Suppress sidecar event publishing for this run (default: auto-detect lockfile)');
 
@@ -528,20 +538,20 @@ forensics.command('load-replay <id>')
   .action(async (id, opts) => out(await loadReplay(id, { projectRoot: opts.projectRoot }), render.renderFallback));
 
 // --- install (the MCP server itself into an IDE) ---
-const install = program.command('install').description('Register kit-mcp into an IDE\'s MCP config.');
+const install = program.command('install').description('Register Prumo (kit-mcp) into an IDE\'s MCP config.');
 install.command('targets').action(async () => out(listInstallTargets(), render.renderInstallTargets));
 install.command('dry-run <target>')
   .option('--scope <scope>', 'user | project', 'user')
   .option('--name <name>', 'Server name in IDE config', 'kit')
   .option('--via <via>', 'local | npx | global  (how the IDE will invoke the server)', 'local')
-  .option('--pkg <name>', 'npm package name (only with --via npx)', '@luanpdd/kit-mcp')
+  .option('--pkg <name>', 'npm package name (only with --via npx)', '@luanpdd/prumo')
   .option('--project-root <path>')
   .action(async (target, opts) => out(await installMcp(target, { ...opts, dryRun: true }), render.renderInstallResult));
 install.command('write [target]')
   .option('--scope <scope>', 'user | project', 'user')
   .option('--name <name>', 'Server name in IDE config', 'kit')
   .option('--via <via>', 'local | npx | global', 'local')
-  .option('--pkg <name>', 'npm package name (only with --via npx)', '@luanpdd/kit-mcp')
+  .option('--pkg <name>', 'npm package name (only with --via npx)', '@luanpdd/prumo')
   .option('--force')
   .option('--project-root <path>')
   .option('--yes', 'Skip confirmation prompt (CI mode)')
@@ -647,8 +657,8 @@ ui.command('start')
       // Cached for 24h via ~/.kit-mcp/version-check.json so we don't hit npm on every start.
       checkUpgrade().then((info) => {
         if (info?.behind) {
-          process.stderr.write(`${c.yellow(icons.warn)} kit-mcp v${info.local} → v${info.latest} disponível\n`);
-          process.stderr.write(`${c.dim('   atualize com: npm i -g @luanpdd/kit-mcp@latest')}\n`);
+          process.stderr.write(`${c.yellow(icons.warn)} prumo v${info.local} → v${info.latest} disponível\n`);
+          process.stderr.write(`${c.dim('   atualize com: npm i -g @luanpdd/prumo@latest')}\n`);
         }
       }).catch(() => { /* offline / silent */ });
       if (opts.open !== false) {
@@ -736,7 +746,7 @@ program.command('doctor')
       process.exit(failed > 0 ? 1 : 0);
     }
 
-    process.stdout.write(`\n${c.bold('kit-mcp doctor')} — ${projectRoot}\n\n`);
+    process.stdout.write(`\n${c.bold('Prumo · kit-mcp doctor')} — ${projectRoot}\n\n`);
     for (const check of checks) {
       const sym = check.status === 'pass' ? c.green(icons.check)
                 : check.status === 'warn' ? c.yellow(icons.warn)
@@ -750,7 +760,7 @@ program.command('doctor')
       process.stdout.write(`${c.red(icons.cross)} ${failed} check(s) failed\n`);
       process.exit(1);
     } else if (warned > 0) {
-      process.stdout.write(`${c.yellow(icons.warn)} ${warned} warning(s) — kit-mcp is functional\n`);
+      process.stdout.write(`${c.yellow(icons.warn)} ${warned} warning(s) — Prumo (kit-mcp) is functional\n`);
     } else {
       process.stdout.write(`${c.green(icons.check)} all checks passed\n`);
     }
@@ -764,14 +774,14 @@ async function runDoctorChecks(projectRoot) {
   if (!upgrade) {
     checks.push({ label: 'version', status: 'fail',
       detail: 'could not read local package.json',
-      fix: 'reinstall via `npm i -g @luanpdd/kit-mcp@latest`' });
+      fix: 'reinstall via `npm i -g @luanpdd/prumo@latest`' });
   } else if (upgrade.latest === null) {
     checks.push({ label: 'version', status: 'warn',
       detail: `local v${upgrade.local} (offline — could not check npm)` });
   } else if (upgrade.behind) {
     checks.push({ label: 'version', status: 'warn',
       detail: `local v${upgrade.local}, latest v${upgrade.latest}`,
-      fix: 'npm i -g @luanpdd/kit-mcp@latest' });
+      fix: 'npm i -g @luanpdd/prumo@latest' });
   } else {
     checks.push({ label: 'version', status: 'pass',
       detail: `v${upgrade.local} (latest)` });
@@ -1353,7 +1363,11 @@ program.command('init')
     process.stdout.write(`${c.cyan('1/3')} registering MCP server...\n`);
     try {
       const r = await installMcp(ide, { projectRoot });
-      process.stdout.write(`     ${c.green(icons.check)} ${r.path || 'config updated'}\n`);
+      if (r.ok) {
+        process.stdout.write(`     ${c.green(icons.check)} ${r.configPath || 'config updated'}\n`);
+      } else {
+        process.stdout.write(`     ${c.yellow(icons.warn)} ${r.reason || 'MCP config unchanged'}\n`);
+      }
     } catch (e) {
       process.stdout.write(`     ${c.red(icons.cross)} ${e.message}\n`);
       process.exit(1);

@@ -2,7 +2,7 @@
 name: evolution-go-integrator
 cost_tier: pesado
 tier: specialized
-description: Gera tabelas org_whatsapp_configs + whatsapp_messages, webhook Edge Function e send queue pgmq para WhatsApp (Evolution Go ou Meta Cloud API) em Supabase B2B multi-tenant. (pesado — despacha
+description: Gera tabelas org_whatsapp_configs + whatsapp_messages, webhook Edge Function e fila pgmq para WhatsApp (Evolution Go ou Meta Cloud API) em Supabase B2B multi-tenant. (pesado)
 tools: Read, Write, Edit, Bash, Grep, Glob, Task, AskUserQuestion, mcp__supabase__execute_sql
 color: green
 ---

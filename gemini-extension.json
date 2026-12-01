@@ -1,0 +1,14 @@
+{
+  "name": "prumo",
+  "version": "1.46.0",
+  "description": "Put your AI coding agent dead plumb: 288 production blueprints (Supabase, SRE, Legacy, UI), modular Content Packs, lifecycle hooks, and 24 deterministic gates.",
+  "mcpServers": {
+    "prumo": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/mcp.js"
+      ],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

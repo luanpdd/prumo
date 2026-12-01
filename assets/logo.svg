@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96" role="img" aria-labelledby="logo-light-title logo-light-desc">
+  <title id="logo-light-title">Prumo</title>
+  <desc id="logo-light-desc">Prumo brand mark: a precision machined plumb bob suspended on a vertical line above a datum crosshair, paired with the Prumo wordmark.</desc>
+
+  <!-- Left Emblem Frame (76x76 architectural badge) -->
+  <g transform="translate(10, 10)">
+    <rect x="0" y="0" width="76" height="76" rx="14" fill="#FAF8F4" stroke="#DFD9CE" stroke-width="1.5"/>
+    <!-- Subtle inner technical corner ticks -->
+    <path d="M10 16 V10 H16 M60 10 H66 V16 M10 60 V66 H16 M60 66 H66 V60" fill="none" stroke="#9E7422" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Top suspension bar & taut plumb cord -->
+    <line x1="26" y1="12" x2="50" y2="12" stroke="#14171F" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="12" x2="38" y2="25" stroke="#14171F" stroke-width="1.75"/>
+
+    <!-- Brass Collar / Knurled Cap -->
+    <rect x="33" y="24" width="10" height="5" rx="1.5" fill="#9E7422"/>
+
+    <!-- Machined Faceted Plumb Bob (Left lit facet + Right shadow facet) -->
+    <polygon points="25,31 51,31 51,38 38,58 25,38" fill="#C2541A"/>
+    <polygon points="38,31 51,31 51,38 38,58" fill="#9E3F10"/>
+    <!-- Precision shoulder highlightband -->
+    <rect x="25" y="31" width="26" height="4" rx="1" fill="#D9682B"/>
+    <line x1="25" y1="38" x2="51" y2="38" stroke="#FAF8F4" stroke-width="1" opacity="0.45"/>
+
+    <!-- Datum Crosshair at Dead-True Plumb Point -->
+    <line x1="22" y1="65" x2="54" y2="65" stroke="#DFD9CE" stroke-width="1.25"/>
+    <line x1="32" y1="65" x2="44" y2="65" stroke="#C2541A" stroke-width="1.75" stroke-linecap="round"/>
+    <circle cx="38" cy="65" r="2.5" fill="#C2541A"/>
+  </g>
+
+  <!-- Wordmark & Descriptor -->
+  <g transform="translate(102, 0)">
+    <text x="0" y="54" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-1.2" fill="#14171F">Prumo<tspan fill="#C2541A">.</tspan></text>
+    <text x="2" y="75" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.4" fill="#4E5563">no drift &#183; dead true</text>
+  </g>
+</svg>

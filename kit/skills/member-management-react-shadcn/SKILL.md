@@ -1,7 +1,7 @@
 ---
 name: member-management-react-shadcn
 cost_tier: leve
-description: Painel de gestão de membros React + shadcn/ui com data-table TanStack, dialog de invite, dropdown de role, 9 componentes canônicos e PermissionGate por ação. Use ao implementar member management
+description: Painel de gestão de membros React + shadcn/ui com data-table TanStack, dialog de invite, dropdown de role, 9 componentes canônicos e PermissionGate por ação. Use em member management B2B.
 ---
 
 # Member Management — React + shadcn/ui

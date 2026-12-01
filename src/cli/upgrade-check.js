@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PACKAGE_NAME = '@luanpdd/kit-mcp';
+const PACKAGE_NAME = '@luanpdd/prumo';
+const LEGACY_PACKAGE_NAME = '@luanpdd/kit-mcp';
 const CHECK_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 const REQUEST_TIMEOUT_MS = 1500;
 
@@ -132,4 +133,4 @@ export async function checkUpgrade({ force = false } = {}) {
   };
 }
 
-export const __test = { compareVersions, PACKAGE_NAME, CHECK_TTL_MS };
+export const __test = { compareVersions, PACKAGE_NAME, LEGACY_PACKAGE_NAME, CHECK_TTL_MS };

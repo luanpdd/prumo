@@ -52,9 +52,11 @@ interface PromptInput {
   maxTokens?: number
 }
 
+const CHAR_MODEL = process.env.CHAR_MODEL ?? 'claude-haiku-4-5-20251001'
+
 async function runPrompt(input: PromptInput) {
   const response = await client.messages.create({
-    model: 'claude-opus-4-7',
+    model: CHAR_MODEL,
     max_tokens: input.maxTokens ?? 500,
     temperature: 0,  // determinismo
     system: input.systemPrompt,
@@ -117,7 +119,7 @@ const TOOLS = [
 
 async function runWithTools(userMessage: string) {
   const r = await client.messages.create({
-    model: 'claude-opus-4-7',
+    model: CHAR_MODEL,
     max_tokens: 500,
     temperature: 0,
     tools: TOOLS,
@@ -261,7 +263,7 @@ CERTO: 5+ intents cobrindo distribuição real de uso. Edge case +
 
 ```text
 ANTI: characterization passou em maio; em julho Anthropic atualiza
-      Claude (claude-opus-4-7 → 4-8). Equipe não re-roda; deploy de
+      Claude (claude-sonnet-4-5 → claude-sonnet-4-6). Equipe não re-roda; deploy de
       mudança quebra silenciosamente.
 
 PROBLEMA: prompt baseline frozen no model anterior. Novo model

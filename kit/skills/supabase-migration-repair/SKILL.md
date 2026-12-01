@@ -1,7 +1,7 @@
 ---
 name: supabase-migration-repair
 cost_tier: leve
-description: Diagnostica e repara sync errors Supabase — mismatch entre supabase/migrations/ e tracking table remota, migration repair --status, rollback preview branch, drift de timestamps e erros
+description: Diagnostica e repara sync errors Supabase — mismatch entre supabase/migrations/ e tracking table remota, migration repair --status, rollback preview branch e drift de timestamps.
 ---
 
 # Supabase — Migration Repair

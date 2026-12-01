@@ -1,11 +1,13 @@
 {
-  "name": "@luanpdd/kit-mcp",
+  "name": "@luanpdd/prumo",
   "version": "1.46.0",
-  "description": "Generic infrastructure to ship YOUR personal kit of agents/commands/skills as an MCP server, with cross-IDE sync (Claude Code, Cursor, Codex, Windsurf, Antigravity, Copilot, Trae).",
+  "description": "Put your AI coding agent dead plumb: 288 production blueprints (Supabase, SRE, Legacy, UI), modular Content Packs, lifecycle hooks, and 24 deterministic gates.",
   "type": "module",
   "bin": {
-    "kit-mcp": "bin/mcp.js",
-    "kit": "bin/cli.js"
+    "prumo": "bin/cli.js",
+    "prumo-mcp": "bin/mcp.js",
+    "kit": "bin/cli.js",
+    "kit-mcp": "bin/mcp.js"
   },
   "publishConfig": {
     "access": "public"
@@ -16,26 +18,42 @@
     "src/core/cost/",
     "kit/",
     "gates/",
+    "assets/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".opencode/",
+    "gemini-extension.json",
+    "opencode.json",
+    "INSTALL.md",
     "README.md",
     "LICENSE"
   ],
   "keywords": [
+    "prumo",
+    "kit-mcp",
     "mcp",
     "model-context-protocol",
-    "claude",
+    "claude-code",
     "cursor",
     "codex",
     "antigravity",
+    "opencode",
+    "gemini-cli",
+    "supabase",
+    "sre",
     "agents",
     "skills",
-    "workflows",
-    "dynamic-workflows"
+    "workflows"
   ],
   "author": "luanpdd",
   "license": "MIT",
+  "homepage": "https://github.com/luanpdd/prumo",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luanpdd/kit-mcp.git"
+    "url": "git+https://github.com/luanpdd/prumo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luanpdd/prumo/issues"
   },
   "engines": {
     "node": ">=20"
@@ -52,8 +70,9 @@
     "regen-packs": "node scripts/regen-pack-registry.js",
     "regen-version": "node scripts/regen-version.js",
     "gate:frontmatter": "node scripts/check-resource-frontmatter.mjs",
-    "version": "node scripts/regen-version.js && node scripts/regen-pack-registry.js && node scripts/regen-manifest.js && node scripts/update-readme-counts.js && git add kit/framework/VERSION kit/packs/*/pack.json kit/packs/registry.json kit/file-manifest.json README.md",
-    "prepublishOnly": "node scripts/regen-version.js --check && node scripts/check-resource-frontmatter.mjs && node scripts/regen-pack-registry.js && node scripts/regen-manifest.js && node scripts/update-readme-counts.js && node test/run.mjs test/unit && node test/run.mjs test/integration"
+    "gate:brand": "node scripts/check-brand-consistency.mjs",
+    "version": "node scripts/regen-version.js && node scripts/regen-pack-registry.js && node scripts/regen-manifest.js && node scripts/update-readme-counts.js && git add kit/framework/VERSION kit/packs/*/pack.json kit/packs/registry.json kit/file-manifest.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json gemini-extension.json README.md",
+    "prepublishOnly": "node scripts/regen-version.js --check && node scripts/check-resource-frontmatter.mjs && node scripts/regen-pack-registry.js && node scripts/regen-manifest.js && node scripts/update-readme-counts.js && node scripts/check-brand-consistency.mjs && node test/run.mjs test/unit && node test/run.mjs test/integration"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",

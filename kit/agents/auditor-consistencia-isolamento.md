@@ -2,7 +2,7 @@
 name: auditor-consistencia-isolamento
 cost_tier: medio
 tier: specialized
-description: Audita migrations + RPCs + Edge Functions Supabase — 6 anti-patterns race condition (DDIA Ch 7/8). Gera AUDITORIA-CONSISTENCIA.md P0/P1/P2 com findings em arquivo:linha. Use pré-produção
+description: Audita migrations + RPCs + Edge Functions Supabase — 6 anti-patterns race condition (DDIA Ch 7/8). Gera AUDITORIA-CONSISTENCIA.md P0/P1/P2 com findings arquivo:linha. Use em pré-produção.
 tools: Read, Grep, Glob, Bash, Write
 color: red
 ---

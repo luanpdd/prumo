@@ -2,7 +2,7 @@
 name: legacy-characterizer
 cost_tier: medio
 tier: specialized
-description: Gera suite de characterization tests (cap 13 Feathers) que congela comportamento atual como oracle imutavel. Use antes de refatorar codigo legado sem testes — recebe target_file e produz testes
+description: Gera suite de characterization tests (cap 13 Feathers) que congela comportamento atual como oracle imutavel. Use antes de refatorar codigo legado sem testes para capturar snapshots.
 tools: Read, Write, Edit, Bash, Grep, Glob
 color: cyan
 ---

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "prumo",
+  "version": "1.46.0",
+  "description": "Drop the line. Nothing drifts. Production holds. Modular production engineering harness for AI coding agents.",
+  "owner": {
+    "name": "luanpdd",
+    "url": "https://github.com/luanpdd"
+  },
+  "plugins": [
+    {
+      "name": "prumo",
+      "version": "1.46.0",
+      "description": "Put your AI coding agent dead plumb: 288 production blueprints (Supabase, SRE, Legacy, UI), modular Content Packs, lifecycle hooks, and 24 deterministic gates.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ],
+  "renames": {
+    "kit-mcp": "prumo"
+  }
+}

@@ -2,7 +2,7 @@
 name: plan-checker
 cost_tier: leve
 tier: core
-description: Veredito binário (aprovado/bloqueado) sobre se os planos de fase atingem o objetivo. Análise reversa — parte do objetivo e valida cobertura de requisitos, dependências e escopo. Use antes de
+description: Veredito binário (aprovado/bloqueado) sobre se os planos de fase atingem o objetivo via análise reversa de requisitos, dependências e escopo. Use antes de /executar-fase.
 tools: Read, Bash, Glob, Grep
 color: green
 ---

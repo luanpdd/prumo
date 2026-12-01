@@ -1,7 +1,7 @@
 ---
 name: supabase-edge-functions-testing
 cost_tier: leve
-description: Testa e debuga Edge Functions Supabase localmente — deno test --allow-all, pasta tests/<fn>-test.ts, supabase functions serve, Chrome DevTools --inspect-mode, characterization para funções
+description: Testa e debuga Edge Functions Supabase localmente — deno test --allow-all, tests/<fn>-test.ts, supabase functions serve, Chrome DevTools --inspect-mode e characterization tests.
 ---
 
 # Supabase — Edge Functions Testing & Local Debug · 2026
@@ -108,15 +108,16 @@ SUPABASE_SECRET_KEY=sb_secret_local_default_key
 
 ```ts
 import { createClient } from 'npm:@supabase/supabase-js@2.95.0'
-import { assertEquals } from 'jsr:@std/assert@1'
+import { assert, assertEquals } from 'jsr:@std/assert@1'
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_PUBLISHABLE_KEY')!)
 
 Deno.test('notes — só vê suas próprias notas (RLS)', async () => {
   await supabase.auth.signInWithPassword({ email: 'alice@test.local', password: 'alice-pwd' })
+  const { data: { user } } = await supabase.auth.getUser()
   const { data } = await supabase.functions.invoke('notes')
   assert(Array.isArray(data))
-  for (const note of data) assertEquals(note.owner_id, supabase.auth.getUser().data.user!.id)
+  for (const note of data) assertEquals(note.owner_id, user!.id)
 })
 ```
 

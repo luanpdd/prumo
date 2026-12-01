@@ -18,10 +18,10 @@ function mkRoot() {
 
 test('listInstallTargets — returns only IDEs with an mcpConfig integration', () => {
   const ts = listInstallTargets();
-  // From registry: claude-code, cursor, codex, windsurf, antigravity have mcpConfig.
+  // From registry: claude-code, cursor, codex, windsurf, antigravity, opencode, gemini-cli have mcpConfig.
   // copilot, trae do NOT.
   const ids = ts.map(t => t.id).sort();
-  assert.deepEqual(ids, ['antigravity', 'claude-code', 'codex', 'cursor', 'windsurf']);
+  assert.deepEqual(ids, ['antigravity', 'claude-code', 'codex', 'cursor', 'gemini-cli', 'opencode', 'windsurf']);
   // Guard: every returned target has capabilities.mcpConfig === true
   for (const t of ts) assert.equal(t.capabilities.mcpConfig, true);
 });
@@ -68,7 +68,7 @@ test('installMcp — merge-mcpServers-json: actually writes the file when not dr
   const written = JSON.parse(fs.readFileSync(r.configPath, 'utf8'));
   assert.ok(written.mcpServers);
   assert.equal(written.mcpServers.kit.command, 'npx');
-  assert.deepEqual(written.mcpServers.kit.args, ['-y', '@luanpdd/kit-mcp']);
+  assert.deepEqual(written.mcpServers.kit.args, ['-y', '@luanpdd/prumo']);
   // env defaults to empty object
   assert.deepEqual(written.mcpServers.kit.env, {});
 });

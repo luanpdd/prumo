@@ -22,3 +22,7 @@ node_modules/
 .ci-test/
 .ci-safety/
 docs/
+benchmarks/
+i18n/
+reports/
+CHANGELOG.md

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="packs-dark-title packs-dark-desc">
+  <title id="packs-dark-title">Prumo Modular Content Packs</title>
+  <desc id="packs-dark-desc">Dark-mode matrix of the six self-contained Content Packs in Prumo: core, supabase, observability, legacy, ui, and cost-workflow.</desc>
+
+  <!-- Outer Blueprint Sheet -->
+  <rect x="4" y="4" width="952" height="462" rx="16" fill="#0E1116" stroke="#2B3342" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#F4F1EA">Modular Content Packs<tspan fill="#E8863A">.</tspan></text>
+  <text x="32" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#9BA4B4">Install only the domains your repo uses &#8212; unused packs never pollute your IDE context window.</text>
+
+  <!-- CLI Hint Pill Top-Right -->
+  <rect x="652" y="24" width="276" height="34" rx="7" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+  <text x="668" y="45" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="600" fill="#F4F1EA"><tspan fill="#E8863A">$</tspan> prumo pack add supabase</text>
+
+  <line x1="32" y1="80" x2="928" y2="80" stroke="#2B3342" stroke-width="1"/>
+
+  <!-- ROW 1 -->
+  <!-- Pack 1: core -->
+  <g transform="translate(32, 96)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#DFB04B" stroke-width="1.5"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">core</text>
+    <rect x="192" y="12" width="76" height="20" rx="4" fill="#1D232E" stroke="#DFB04B" stroke-width="1"/>
+    <text x="230" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#DFB04B">REQUIRED</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">Phase Engine &amp; Foundations</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Discuss &#8594; plan &#8594; execute &#8594; verify loop,</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">scientific debugging &amp; codebase mapping.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">20 agents &#183; 64 cmds &#183; 4 skills</text>
+  </g>
+
+  <!-- Pack 2: supabase -->
+  <g transform="translate(337, 96)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">supabase</text>
+    <rect x="202" y="12" width="66" height="20" rx="4" fill="#0E1116" stroke="#2B3342" stroke-width="1"/>
+    <text x="235" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#E8863A">OPT-IN</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">10-Layer Supabase &amp; B2B SaaS</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">RLS hierarchy, migrations, Edge Functions,</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">SSR Auth, RBAC, LGPD, replicas &amp; pgTAP.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">39 agents &#183; 3 cmds &#183; 57 skills</text>
+  </g>
+
+  <!-- Pack 3: observability -->
+  <g transform="translate(642, 96)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">observability</text>
+    <rect x="202" y="12" width="66" height="20" rx="4" fill="#0E1116" stroke="#2B3342" stroke-width="1"/>
+    <text x="235" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#E8863A">OPT-IN</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">OpenTelemetry &amp; Google SRE</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">4 Golden Signals, event SLOs, burn-rate,</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">cascading failures, PRR &amp; postmortems.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">15 agents &#183; 18 cmds &#183; 20 skills</text>
+  </g>
+
+  <!-- ROW 2 -->
+  <!-- Pack 4: legacy -->
+  <g transform="translate(32, 268)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">legacy</text>
+    <rect x="202" y="12" width="66" height="20" rx="4" fill="#0E1116" stroke="#2B3342" stroke-width="1"/>
+    <text x="235" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#E8863A">OPT-IN</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">Legacy Code Rescue (Feathers)</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">Characterization snapshots, dependency</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">seams, refactor gates &amp; shotgun surgery.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">7 agents &#183; 8 cmds &#183; 13 skills</text>
+  </g>
+
+  <!-- Pack 5: ui -->
+  <g transform="translate(337, 268)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">ui</text>
+    <rect x="202" y="12" width="66" height="20" rx="4" fill="#0E1116" stroke="#2B3342" stroke-width="1"/>
+    <text x="235" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#E8863A">OPT-IN</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">Anti-Slop Design &amp; UI Rigor</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">MARCA.md + DESIGN.md specs, 18-rule AI</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">tell detector, OKLCH 60/30/10 &amp; a11y.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">4 agents &#183; 2 cmds &#183; 7 skills</text>
+  </g>
+
+  <!-- Pack 6: cost-workflow -->
+  <g transform="translate(642, 268)">
+    <rect x="0" y="0" width="286" height="156" rx="10" fill="#151A22" stroke="#2B3342" stroke-width="1.25"/>
+    <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#F4F1EA">cost-workflow</text>
+    <rect x="202" y="12" width="66" height="20" rx="4" fill="#0E1116" stroke="#2B3342" stroke-width="1"/>
+    <text x="235" y="26" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#E8863A">OPT-IN</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F1EA">USD Cost Telemetry &amp; Workflows</text>
+    <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">ccusage-parity USD/token tracking, phase</text>
+    <text x="18" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9BA4B4">cost attribution &amp; Dynamic Workflows.</text>
+
+    <line x1="18" y1="114" x2="268" y2="114" stroke="#2B3342" stroke-width="1"/>
+    <text x="18" y="136" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="600" fill="#9BA4B4">1 agent &#183; 4 cmds &#183; 2 skills</text>
+  </g>
+
+  <!-- Footer Summary -->
+  <text x="480" y="449" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="500" fill="#9BA4B4">Full bundle: 86 agents &#183; 99 commands &#183; 103 skills &#183; 24 gates &#8212; switch anytime via prumo pack store</text>
+</svg>

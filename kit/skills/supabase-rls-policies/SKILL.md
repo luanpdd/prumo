@@ -1,7 +1,7 @@
 ---
 name: supabase-rls-policies
 cost_tier: leve
-description: Gera RLS policies Supabase seguras — (select auth.uid()) wrapper, GRANT antes de ENABLE RLS, policies por operação, índice em colunas, IS NOT NULL anti-silent-fail, NUNCA user_metadata em
+description: Gera RLS policies Supabase seguras — (select auth.uid()) wrapper, GRANT antes de ENABLE RLS, policies por operação, índice em colunas, IS NOT NULL anti-silent-fail e zero user_metadata.
 ---
 
 # Supabase — RLS Policies

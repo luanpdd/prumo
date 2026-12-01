@@ -74,6 +74,10 @@ jobs:
           fi
           echo "OK: no high/critical CVEs in runtime deps"
 
+      - name: Audit — brand & plugin manifest consistency
+        shell: bash
+        run: node scripts/check-brand-consistency.mjs
+
       - name: Audit — npm pack includes UI assets (REQ OPS-06)
         shell: bash
         run: |
@@ -95,6 +99,8 @@ jobs:
               'src/ui/port.js',
               'src/ui/events.js',
               'bin/ui.js',
+              'assets/logo.svg',
+              '.claude-plugin/plugin.json',
             ];
             const missing = required.filter(r => !files.includes(r));
             if (missing.length) {
@@ -112,7 +118,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: ['20', '22', '24']
-        target: [claude-code, cursor, codex, copilot, windsurf, antigravity, trae]
+        target: [claude-code, cursor, codex, copilot, windsurf, antigravity, trae, opencode, gemini-cli]
 
     steps:
       - uses: actions/checkout@v7

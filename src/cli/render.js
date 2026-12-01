@@ -185,7 +185,7 @@ export function renderInstallResult(result) {
   return summary({
     title: result.dryRun ? `Install preview (${result.target}, scope=${result.scope})` : `Registered kit-mcp → ${result.target} (scope=${result.scope})`,
     rows: [
-      ['Path',  result.path ?? '?'],
+      ['Path',  result.configPath ?? result.path ?? '?'],
       ['Name',  result.name ?? 'kit'],
       ['Via',   result.via ?? '?'],
     ].map(([k, v]) => [k, v ?? '—']),

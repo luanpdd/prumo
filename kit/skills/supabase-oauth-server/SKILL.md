@@ -1,7 +1,7 @@
 ---
 name: supabase-oauth-server
 cost_tier: leve
-description: "Transforma Supabase em identity provider OAuth 2.1 + OIDC — cobre PKCE, registro de clients, autenticação MCP, RLS por client_id e UI de consentimento. Usar ao implementar \"Login com sua"
+description: "Transforma Supabase em identity provider OAuth 2.1 + OIDC — cobre PKCE, registro de clients, autenticação MCP, RLS por client_id e UI de consentimento para \"Login com sua conta\"."
 ---
 
 # Supabase — OAuth 2.1 Server (Identity Provider & MCP Auth)

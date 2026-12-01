@@ -1,7 +1,7 @@
 ---
 name: supabase-branching-workflow
 cost_tier: leve
-description: Use ao adotar Supabase Branching — preview vs persistent branches, deploy DAG 7 steps (clone→migrate→deploy), GitHub integration com required check, custo Branching Compute Hours e
+description: Guia Supabase Branching — preview vs persistent branches, deploy DAG 7 steps (clone→migrate→deploy), GitHub integration com required check, custo Compute Hours e rollback seguro.
 ---
 
 # Supabase — Branching Workflow

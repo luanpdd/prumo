@@ -168,8 +168,10 @@ Adicionar a URL acima na UI.
 ```ts
 import { createClient } from 'npm:@supabase/supabase-js@2.95.0'
 
-const SECRET = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)
-const supabase = createClient(Deno.env.get('SUPABASE_URL')!, SECRET['default'])
+const serviceKey = Deno.env.get('SUPABASE_SECRET_KEYS')
+  ? JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')!)['default']
+  : Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
 
 mcp.tool('search_orders', {
   description: 'Search orders by customer',

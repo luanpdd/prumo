@@ -99,6 +99,36 @@ export async function collectVersionTargets(repoRoot = REPO_ROOT_DEFAULT) {
     });
   }
 
+  // 3. Optional native plugin manifests (present in real repo, absent in minimal test fixtures).
+  const pluginManifests = [
+    '.claude-plugin/plugin.json',
+    '.claude-plugin/marketplace.json',
+    '.codex-plugin/plugin.json',
+    'gemini-extension.json',
+  ];
+  for (const rel of pluginManifests) {
+    const abs = path.join(repoRoot, ...rel.split('/'));
+    const raw = await readIfExists(abs);
+    if (raw === null) continue;
+    const parsed = JSON.parse(raw);
+    const topFound = parsed.version ?? null;
+    const entryDrift = Array.isArray(parsed.plugins) && parsed.plugins.some((p) => p && p.version !== version);
+    parsed.version = version;
+    if (Array.isArray(parsed.plugins)) {
+      for (const p of parsed.plugins) {
+        if (p && typeof p === 'object' && 'version' in p) p.version = version;
+      }
+    }
+    const desired = (JSON.stringify(parsed, null, 2) + '\n').replace(/\n/g, eolOf(raw));
+    targets.push({
+      file: rel,
+      abs,
+      found: entryDrift ? `${topFound} (entry drift)` : topFound,
+      inSync: topFound === version && !entryDrift,
+      desired,
+    });
+  }
+
   return { version, targets };
 }
 
