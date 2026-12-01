@@ -302,7 +302,7 @@ test('checkBrandConsistency passes on real repo and catches drift/broken refs on
   assert.equal(real.ok, true, `real repo errors: ${real.errors.join('; ')}`);
 
   await withTmpRepoFixture(async (tmp) => {
-    const clean = await checkBrandConsistency(tmp);
+    const clean = await checkBrandConsistency(tmp, {});
     assert.equal(clean.ok, true, clean.errors.join('; '));
 
     // Tag mismatch
@@ -325,7 +325,7 @@ test('checkBrandConsistency passes on real repo and catches drift/broken refs on
       }),
     );
 
-    const drifted = await checkBrandConsistency(tmp);
+    const drifted = await checkBrandConsistency(tmp, {});
     assert.equal(drifted.ok, false);
     assert.ok(drifted.errors.some((e) => e.includes('version drift')));
     assert.ok(drifted.errors.some((e) => e.includes('${extensionPath}/bin/mcp.js')));
@@ -373,7 +373,7 @@ test('checkBrandConsistency passes on real repo and catches drift/broken refs on
     );
     await fs.writeFile(path.join(tmp, 'opencode.json'), '{ invalid json');
 
-    const broken = await checkBrandConsistency(tmp);
+    const broken = await checkBrandConsistency(tmp, {});
     assert.equal(broken.ok, false);
     assert.ok(broken.errors.length >= 10, `expected >=10 validation errors, got ${broken.errors.length}`);
   });

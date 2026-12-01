@@ -39,16 +39,38 @@ async function driveServer(requests, { timeoutMs = 8000 } = {}) {
 
   let stdout = '';
   let stderr = '';
-  child.stdout.on('data', (b) => { stdout += b.toString(); });
+  const byId = new Map();
+  let lineBuf = '';
+  const waiters = new Map();
+
+  child.stdout.on('data', (b) => {
+    const chunk = b.toString();
+    stdout += chunk;
+    lineBuf += chunk;
+    const parts = lineBuf.split('\n');
+    lineBuf = parts.pop() ?? '';
+    for (const line of parts) {
+      if (!line.trim()) continue;
+      try {
+        const j = JSON.parse(line);
+        if (j && typeof j.id === 'number') {
+          byId.set(j.id, j);
+          const resolve = waiters.get(j.id);
+          if (resolve) { waiters.delete(j.id); resolve(); }
+        }
+      } catch { /* non-JSON noise — ignore */ }
+    }
+  });
   child.stderr.on('data', (b) => { stderr += b.toString(); });
 
   for (const req of requests) {
+    const done = new Promise((resolve) => {
+      const t = setTimeout(() => { waiters.delete(req.id); resolve(); }, 4000);
+      waiters.set(req.id, () => { clearTimeout(t); resolve(); });
+    });
     child.stdin.write(JSON.stringify(req) + '\n');
-    // Give the SDK time to flush before piling on the next request.
-    await new Promise((r) => setTimeout(r, 200));
+    await done;
   }
-  // Final settle window so the last response definitely lands on stdout.
-  await new Promise((r) => setTimeout(r, 600));
 
   child.kill();
   await Promise.race([
@@ -56,13 +78,6 @@ async function driveServer(requests, { timeoutMs = 8000 } = {}) {
     new Promise((r) => setTimeout(r, timeoutMs)),
   ]);
 
-  const byId = new Map();
-  for (const line of stdout.split('\n').filter(Boolean)) {
-    try {
-      const j = JSON.parse(line);
-      if (j && typeof j.id === 'number') byId.set(j.id, j);
-    } catch { /* non-JSON noise (e.g. shutdown banner) — ignore */ }
-  }
   return { byId, stdout, stderr };
 }
 
