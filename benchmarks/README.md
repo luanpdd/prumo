@@ -56,6 +56,14 @@ Counts verified invariants directly on disk:
 
 ---
 
+## Codebase-Map Ablation Protocol
+
+To evaluate empirically whether `kit/hooks/codebase-map.cjs` (`PRUMO_NO_MAP=0` vs `PRUMO_NO_MAP=1`) improves real task outcomes without inflating token usage (see ETH Zurich, `arXiv:2602.11988`), use:
+- [`ablation-codebase-map.md`](./ablation-codebase-map.md) — full reproducible A/B protocol across 2 real repositories, task matrix, metrics (`prumo cost session --json` + search tool calls), and explicit keep-or-invert decision rule.
+- [`ablation-codebase-map.mjs`](./ablation-codebase-map.mjs) — zero-LLM helper measuring deterministic `SessionStart` char/token delta and `p50` latency (`node benchmarks/ablation-codebase-map.mjs . --json`).
+
+---
+
 ## Honesty Boundary
 
 Inspired by [Ponytail's Honesty Boundary](https://github.com/DietrichGebert/ponytail):
