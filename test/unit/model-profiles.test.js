@@ -185,10 +185,15 @@ test('resolveModelInternal resolves verifier, specialist cost_tier, inherit, and
 });
 
 test('tools.cjs resolve-model reports cost_tier for specialist agents and unknown_agent only for missing', async () => {
+  // Explicitly clear NODE_V8_COVERAGE for the subprocess so tools.cjs's eager require
+  // of all 15 kit/framework/bin/lib/*.cjs modules does not enter the repo-wide coverage denominator.
+  const childEnv = { ...process.env, NODE_V8_COVERAGE: '' };
+
   await withTempProject({ model_profile: 'quality' }, (cwd) => {
     const run = (agent) => JSON.parse(
       execFileSync(process.execPath, [TOOLS_PATH, 'resolve-model', agent, '--cwd', cwd], {
         encoding: 'utf8',
+        env: childEnv,
       })
     );
 
