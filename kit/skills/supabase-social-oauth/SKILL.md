@@ -31,6 +31,8 @@ Trigger phrases:
 5. **Secret key da Apple rotaciona a cada 6 meses.** Configurar alarme de expiração; após expirar, todos os logins com Apple falham.
 6. **`@supabase/ssr` sempre, `@supabase/auth-helpers-nextjs` nunca.** O pacote `auth-helpers-nextjs` está deprecated.
 7. **Validar sessão no servidor com `getClaims()`**, nunca com `getSession()`.
+8. **Proteger parâmetro `next` contra open redirect** — valide `next` contra uma allowlist explícita de paths internos antes de redirecionar em `/auth/callback`.
+9. **Web vs Native:** use `signInWithOAuth` para fluxo web (abre browser) e `signInWithIdToken` quando o app nativo/One Tap já possui o ID token. `redirectTo` deve usar HTTPS em produção (`localhost` apenas em dev).
 
 ## `signInWithOAuth` — fluxo PKCE (SSR / Next.js)
 
@@ -106,21 +108,26 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
 
     if (!error) {
+      // Proteção contra open redirect: validar `next` contra allowlist
+      const allowedPaths = ['/dashboard', '/onboarding', '/']
+      const safePath = allowedPaths.includes(next) ? next : '/'
+
       // Tratar proxy reverso em produção (Vercel, Nginx, etc.)
       const forwardedHost = request.headers.get('x-forwarded-host')
       const isLocalEnv = process.env.NODE_ENV === 'development'
 
       if (isLocalEnv) {
-        return NextResponse.redirect(`${origin}${next}`)
+        return NextResponse.redirect(`${origin}${safePath}`)
       } else if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}${next}`)
+        return NextResponse.redirect(`https://${forwardedHost}${safePath}`)
       } else {
-        return NextResponse.redirect(`${origin}${next}`)
+        return NextResponse.redirect(`${origin}${safePath}`)
       }
     }
+    return NextResponse.redirect(`${origin}/auth/error?reason=exchange_failed`)
   }
 
-  return NextResponse.redirect(`${origin}/auth/error`)
+  return NextResponse.redirect(`${origin}/auth/error?reason=missing_code`)
 }
 ```
 
@@ -263,6 +270,8 @@ const { raw: nonceRaw, hashed: nonceHashed } = await generateNonce()
 // Passe nonceHashed para o SDK do Google/Apple
 // Passe nonceRaw para o Supabase no signInWithIdToken
 ```
+
+**Apple Sign-In nativo (`expo-apple-authentication`):** capture `identityToken` + `fullName` na resposta do SDK; chame `signInWithIdToken({ provider: 'apple', token: identityToken, nonce: nonceRaw })`; se `err.code === 'ERR_REQUEST_CANCELED'`, trate como cancelamento sem erro; e salve `[fullName?.givenName, fullName?.familyName].filter(Boolean).join(' ')` via `updateUser` imediatamente no primeiro sign-in.
 
 ## Google One Tap (FedCM)
 

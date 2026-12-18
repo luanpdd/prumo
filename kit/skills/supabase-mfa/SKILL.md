@@ -241,11 +241,29 @@ if (aalData.nextLevel === 'aal2' && aalData.currentLevel !== 'aal2') {
 }
 ```
 
+**Helper server-side (`utils/supabase/aal-guard.ts`) + página de desafio:**
+```ts
+export async function requireAAL2(redirectPath = '/auth/mfa-challenge') {
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+  if (error) throw error
+  if (data.currentLevel !== 'aal2') redirect(redirectPath) // nunca 401
+  return data
+}
+```
+Na página de desafio (`/auth/mfa-challenge`), busque `listFactors().data?.totp?.[0]` e execute `challenge()` → `verify()` antes de redirecionar.
+
 ## Enforce MFA via RLS
 
 Políticas de enforce MFA **DEVEM** usar `as restrictive` — sem isso, outra política permissiva pode contornar o MFA. Uma política RESTRICTIVE sozinha (sem nenhuma permissiva) bloqueia tudo; combine com política permissiva para o CRUD normal.
 
 ### Variante 1 — Todos os usuários devem ter aal2
+
+> **Diagnóstico obrigatório antes de aplicar `all`:** evite lock-out de usuários existentes rodando antes:
+> ```sql
+> select count(*) as users_without_mfa from auth.users u
+> where not exists (select 1 from auth.mfa_factors f where f.user_id = u.id and f.status = 'verified');
+> ```
 
 ```sql
 -- política RESTRICTIVE bloqueia se não for aal2
@@ -261,6 +279,15 @@ create policy "Usuários autenticados veem seus documentos" on public.documentos
   for select
   to authenticated
   using (auth.uid() = user_id);
+```
+
+**Verificação SQL pós-apply (garantir `polpermissive = false`):**
+```sql
+select polname, polcmd, polpermissive from pg_policy p
+join pg_class c on p.polrelid = c.oid
+where c.relname in ('documentos') and not p.polpermissive;
+select polname, pg_get_expr(polqual, polrelid) from pg_policy p
+join pg_class c on p.polrelid = c.oid where c.relname in ('documentos');
 ```
 
 ### Variante 2 — Só exige aal2 para usuários criados após determinada data (roll-out gradual)
@@ -382,6 +409,7 @@ create policy "MFA verificado nas últimas 24h" on public.dados_sensiveis
 4. **Redirecionar para tela MFA em SSR, nunca retornar 401** — 401 em middleware SSR quebra a UX e não orienta o usuário.
 5. **TOTP exige challenge antes de verify** — `mfa.verify()` sem `mfa.challenge()` prévio falha.
 6. **Usar `@supabase/ssr`, nunca `auth-helpers-nextjs`** — pacote legado descontinuado.
+7. **Nunca usar `auth.uid()` para checar AAL** — `auth.uid()` retorna só o UUID; leia `(select auth.jwt()->>'aal') = 'aal2'`. AAL é claim do JWT (reflete após `verify()`/refresh), e Phone MFA exige SMS provider configurado no Dashboard.
 
 ## Anti-patterns
 
@@ -486,4 +514,3 @@ const { error } = await supabase.auth.mfa.verify({
 - [supabase-rls-policies](../supabase-rls-policies/SKILL.md) — fundamentos de RLS e políticas RESTRICTIVE vs PERMISSIVE
 - [supabase-auth-ssr](../supabase-auth-ssr/SKILL.md) — padrão `@supabase/ssr` com Next.js
 - [supabase-custom-claims-rbac](../supabase-custom-claims-rbac/SKILL.md) — combinar MFA (aal2) com RBAC via custom claims
-- [supabase-mfa-implementer](../../agents/supabase-mfa-implementer.md) — agente que materializa setup completo de MFA

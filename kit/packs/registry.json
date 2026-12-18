@@ -95,9 +95,9 @@
       "conflicts": [],
       "provides": [],
       "counts": {
-        "agents": 39,
+        "agents": 31,
         "commands": 3,
-        "skills": 57,
+        "skills": 59,
         "workflows": 0
       }
     },

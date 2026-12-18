@@ -20,7 +20,7 @@ LLM carrega esta skill quando implementar embeddings, similarity search ou RAG (
 ## Regras absolutas
 
 - **Setup:** `create extension if not exists vector;` em migration ou `supabase/schemas/`.
-- **Dimension fixa por modelo** — defina `embedding vector(N)` com N = dim do modelo: 1536 (OpenAI ada-002), 768 (nomic-embed-text), 384 (all-MiniLM-L6-v2). Mismatch = silent fail ou matches aleatórios.
+- **Dimension fixa por modelo (3 layers acopladas)** — alinhe `EMBED_DIM` em tabela + RPC `match_*` + ingest/query: **384** (`Supabase.ai.Session('gte-small')` built-in — zero deps, zero API key, English-only, max **512 tokens/run**), **768** (`nomic-embed-text`), **1536** (`text-embedding-3-small` / `ada-002`). Mismatch = insert falha ou matches aleatórios; trocar de provider exige re-embed total.
 - **Index obrigatório** — sem index, similarity search faz full scan e degrada drasticamente em > 10k linhas.
 - **`HNSW`** = default em 2026 — recall melhor, queries mais rápidas com mais data. Build mais lento.
 - **`IVFFlat`** = alternativa quando build time domina (datasets dinâmicos com re-build frequente). Recall menor.
@@ -28,9 +28,9 @@ LLM carrega esta skill quando implementar embeddings, similarity search ou RAG (
   - **`<=>`** — cosine distance (mais comum em embeddings normalizados)
   - **`<#>`** — negative inner product
   - **`<->`** — L2 (euclidean) distance
-- **`RAG with permissions`** — combine similarity search com RLS na tabela source. Sem isso, retrieval vaza documents entre tenants.
+- **`RAG with permissions`** — `GRANT` antes de `ENABLE RLS` + 4 policies (`select/insert/update/delete`). Para `per_org`, use `org_id = ((select auth.jwt()->'app_metadata'->>'org_id'))::uuid` e index na coluna de tenant. Sem isso, retrieval vaza documents entre tenants.
 - **Chunking:** 200-500 tokens com overlap 10-20%. Chunks > 1k tokens degradam embeddings; < 100 perdem contexto.
-- **Embedding generation server-side** — geração via Edge Function ou worker (model API key não vai para client).
+- **Embedding generation server-side** — geração via Edge Function ou worker autenticado pelo JWT do caller (`verify_jwt = true` no `config.toml`; model API key nunca vai para client).
 
 ## Patterns canônicos
 
@@ -55,7 +55,8 @@ create index documents_embedding_hnsw_idx
   on public.documents
   using hnsw (embedding vector_cosine_ops);
 
--- PT-BR: RLS — RAG with permissions
+-- PT-BR: RLS — GRANT antes de ENABLE + 4 policies granulares (RAG with permissions)
+grant select, insert, update, delete on public.documents to authenticated;
 alter table public.documents enable row level security;
 
 create policy "users_read_own_docs"
@@ -66,8 +67,19 @@ create policy "users_insert_own_docs"
   on public.documents for insert to authenticated
   with check ((select auth.uid()) = user_id);
 
+create policy "users_update_own_docs"
+  on public.documents for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy "users_delete_own_docs"
+  on public.documents for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
 create index documents_user_id_idx on public.documents (user_id);
 ```
+
+> **Multi-tenant `per_org`:** troque `user_id` por `org_id` e use `using (org_id = ((select auth.jwt()->'app_metadata'->>'org_id'))::uuid)`.
 
 ### Função `match_documents` — RAG with permissions
 
@@ -105,6 +117,15 @@ $$;
 
 **Por que `security invoker`:** garante que a função só retorna documentos que o caller (usuário autenticado) tem permissão de ver via RLS. Sem RLS, qualquer caller via similarity recupera documents de outros tenants.
 
+**Verificação anti-vazamento cross-tenant (obrigatória pós-apply):**
+```sql
+-- Chamar match_documents com threshold negativo (-1) simulando tenant A e embedding de tenant B:
+select count(*) as vazou from public.match_documents(
+  (select embedding from public.documents where user_id = '<TENANT_B_UUID>' limit 1), -1, 100
+) m join public.documents d on d.id = m.id where d.user_id <> (select auth.uid());
+-- Esperado: vazou = 0; rode também security advisors (RLS/search_path).
+```
+
 ### Uso da função do client
 
 ```ts
@@ -134,6 +155,39 @@ create index documents_embedding_ivfflat_idx
 ```
 
 ### Geração de embeddings em Edge Function
+
+**Opção A — Built-in zero-deps (`Supabase.ai.Session('gte-small')`, 384 dims, `verify_jwt = true` no `config.toml`):**
+
+```ts
+// supabase/functions/embed-document/index.ts
+import 'jsr:@supabase/functions-js@2/edge-runtime.d.ts'
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const model = new Supabase.ai.Session('gte-small') // 384 dims, English-only, max 512 tokens/run
+
+Deno.serve(async (req) => {
+  const authHeader = req.headers.get('Authorization')
+  if (!authHeader) return new Response('unauthorized', { status: 401 })
+
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: authHeader } }, // JWT do caller → RLS aplica no insert
+  })
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return new Response('unauthorized', { status: 401 })
+
+  const { document } = await req.json()
+  const chunks = chunkText(document, { size: 400, overlap: 80 })
+  const rows = await Promise.all(chunks.map(async (content) => ({
+    user_id: user.id,
+    content,
+    embedding: await model.run(content, { mean_pool: true, normalize: true }),
+  })))
+  const { error } = await supabase.from('documents').insert(rows)
+  return error ? Response.json({ error: error.message }, { status: 400 }) : Response.json({ inserted: rows.length })
+})
+```
+
+**Opção B — OpenAI (`text-embedding-3-small`, 1536 dims, secret `OPENAI_API_KEY`):**
 
 ```ts
 // supabase/functions/embed-document/index.ts

@@ -37,7 +37,7 @@
 </p>
 
 <!-- AUTOGEN-COUNTS-START -->
-**Bundled workflow:** 86 agents · 99 commands · 103 skills · 24 gates
+**Bundled workflow:** 78 agents · 99 commands · 105 skills · 24 gates
 <!-- AUTOGEN-COUNTS-END -->
 
 ---
@@ -218,7 +218,7 @@ Cada pack é autossuficiente. O núcleo (`core`) é sempre instalado; os demais 
 | Pack | Tipo | Contagem | O que entrega |
 |---|---|---|---|
 | `core` | **Obrigatório** | `20a · 64c · 4s · 1wf` | Motor de fases (`discutir → planejar → executar → verificar`), debugging científico e mapeamento. |
-| `supabase` | Opcional *(req: `observability`)* | `39a · 3c · 57s` | Blindagem em 10 camadas (RLS, Column-Level, Custom Claims, Roles, Audit Log, LGPD, Super-admin, Realtime, Branching, CI/CD) + B2B multi-tenant + dados distribuídos. |
+| `supabase` | Opcional *(req: `observability`)* | `31a · 3c · 59s` | Blindagem em 10 camadas (RLS, Column-Level, Custom Claims, Roles, Audit Log, LGPD, Super-admin, Realtime, Branching, CI/CD) + B2B multi-tenant + dados distribuídos. |
 | `observability` | Opcional | `15a · 18c · 20s · 1wf` | OpenTelemetry, 4 Golden Signals, SLOs event-based, burn-rate, eliminação de toil, postmortems e PRR. |
 | `legacy` | Opcional | `7a · 8c · 13s` | Characterization tests, seams, sprout/wrap, monster methods e detecção de shotgun surgery (Feathers). |
 | `ui` | Opcional | `4a · 2c · 7s` | Contrato `MARCA.md`/`DESIGN.md`, escala tipográfica, tokens OKLCH, ritmo base-4 e anti-padrões de UI gerada por IA. |
@@ -304,9 +304,9 @@ Além do gasto pós-execução, **`189/189` agents e skills** declaram `cost_tie
 
 ```text
 kit/
-├── agents/      86 agents executáveis (planner, executor, debugger, supabase-rls-hardener, …) — cada um com cost_tier
+├── agents/      78 agents executáveis (planner, executor, debugger, supabase-rls-hardener, …) — cada um com cost_tier
 ├── commands/    99 slash-commands (/discutir-fase, /planejar-fase, /executar-fase, …)
-├── skills/      103 skills consultáveis (supabase-rls-policies, supabase-edge-functions-auth, …) — cada uma com cost_tier
+├── skills/      105 skills consultáveis (supabase-rls-policies, supabase-edge-functions-auth, …) — cada uma com cost_tier
 ├── packs/       manifestos dos 6 Content Packs (core, supabase, observability, legacy, ui, cost-workflow)
 ├── framework/   workflows e templates de orquestração por fases
 └── hooks/       lifecycle hooks zero-deps (session-activate, codebase-map, subagent-guard, kit-router)

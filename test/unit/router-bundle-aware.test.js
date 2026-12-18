@@ -65,5 +65,33 @@ test('projected router — full install keeps all domains', async () => {
     assert.match(content, /const INSTALLED_PACKS = null;/);
     const sup = runRouter(routerPath, 'preciso de rls no supabase');
     assert.match(sup.stdout, /Supabase/, 'full install routes supabase');
+    const supCtx = JSON.parse(sup.stdout).hookSpecificOutput.additionalContext;
+    assert.match(supCtx, /Skill canônica \+ gate inline/, 'distingue regras estáticas via Skill + gate inline');
+    assert.match(supCtx, /Isolamento de contexto.*Task\(subagent_type="<agent>"\)/s, 'distingue isolamento/auditoria/paralelo via Task()');
+  } finally { await fs.rm(tmp, { recursive: true, force: true }); }
+});
+
+test('projected router — preserves all 7 domains and static-vs-isolated directive', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'kit-router-domains-'));
+  try {
+    await syncTo('claude-code', { projectRoot: tmp, kitRoot: BUNDLED_KIT_ROOT, mode: 'reference' });
+    const routerPath = path.join(tmp, '.claude', 'hooks', 'kit-router.cjs');
+    const checks = [
+      ['preciso de rls no supabase', /Supabase/],
+      ['implementar multi-tenant rbac', /Multi-tenant SaaS/],
+      ['refatorar codigo legado sem testes', /Legacy \/ refactor/],
+      ['configurar opentelemetry e slo', /Observabilidade/],
+      ['escrever postmortem de incidente', /SRE/],
+      ['auditar hot tenant e replicação', /Sistemas distribuídos \(DDIA\)/],
+      ['vamos planejar fase do roadmap', /Workflow de fases/],
+    ];
+    for (const [prompt, domainRe] of checks) {
+      const r = runRouter(routerPath, prompt);
+      assert.equal(r.code, 0);
+      const ctx = JSON.parse(r.stdout).hookSpecificOutput.additionalContext;
+      assert.match(ctx, domainRe, `prompt "${prompt}" must match ${domainRe}`);
+      assert.match(ctx, /Skill canônica \+ gate inline/);
+      assert.match(ctx, /Task\(subagent_type="<agent>"\)/);
+    }
   } finally { await fs.rm(tmp, { recursive: true, force: true }); }
 });

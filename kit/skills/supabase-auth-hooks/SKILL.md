@@ -43,6 +43,17 @@ Auth Hooks são **endpoints síncronos** que o Supabase Auth invoca em pontos es
 | **Postgres function** | `pg-functions://postgres/public/<nome_fn>` | Lógica simples, acesso direto ao DB, sem I/O externo |
 | **HTTP endpoint** | URL HTTPS | Lógica complexa, chamada a APIs externas, Edge Functions |
 
+**Recomendação canônica por tipo de hook:**
+
+| Hook | Implementação | Motivo |
+|---|---|---|
+| `before-user-created` | `postgres` | Validação síncrona de domínio/regras direto no DB |
+| `custom-access-token` | `postgres` | Latência mínima no auth path (login + refresh) |
+| `mfa-verification` | `postgres` | Contagem/log de tentativas na base local |
+| `password-verification` | `postgres` | Hashing e rate-limit local sem hop HTTP |
+| `send-sms` | `http` | Integração externa com Twilio / AWS SNS via Edge Function |
+| `send-email` | `http` | Integração externa com Resend / SendGrid via Edge Function |
+
 ## Modelo de segurança — Postgres Function Hook
 
 A função hook roda com o Postgres role `supabase_auth_admin` — precisa de grants explícitos:
@@ -59,9 +70,19 @@ grant execute
 revoke execute
   on function public.minha_funcao_hook
   from authenticated, anon, public;
+
+-- OBRIGATÓRIO quando o hook lê tabelas (ex: profiles, blocked_email_domains):
+grant select on public.<table_name> to supabase_auth_admin;
+revoke all on public.<table_name> from authenticated, anon, public;
+
+create policy "Allow supabase_auth_admin to read <table_name>"
+  on public.<table_name>
+  as permissive for select
+  to supabase_auth_admin
+  using (true);
 ```
 
-**Por quê não usar `security definer`:** prefira grants explícitos — `security definer` faz a função rodar com privilégios do owner (geralmente `postgres`) o que é mais amplo do que necessário. Grants são o mínimo necessário e mais auditáveis.
+**Por quê não usar `security definer`:** prefira grants explícitos — `security definer` faz a função rodar com privilégios do owner (geralmente `postgres`) o que é mais amplo do que necessário. Grants são o mínimo necessário e mais auditáveis. Sempre fixe `set search_path = ''` na função para bloquear schema injection.
 
 **Exceção:** se a função precisar acessar tabelas ou schemas que `supabase_auth_admin` não tem permissão, use `security definer` com `set search_path = ''` para evitar injeção via search_path:
 
@@ -120,7 +141,18 @@ Deno.serve(async (req) => {
 })
 ```
 
-**Formato do secret:** Supabase gera um secret no formato `v1,whsec_<base64>` — usar exatamente este formato ao instanciar `new Webhook(secret)`.
+**Formato do secret:** Supabase gera um secret no formato `v1,whsec_<base64>` — usar exatamente este formato ao instanciar `new Webhook(secret)`. Em Edge Functions Deno 2026, prefira `deno.json` por função com `"standardwebhooks": "npm:standardwebhooks@1.0.0"` em vez de URL `esm.sh`. Configure `AUTH_HOOK_SECRET` como secret da Edge Function e habilite o hook tanto no `supabase/config.toml` (local) quanto no Dashboard (produção).
+
+## Verificação SQL (pós-apply)
+
+```sql
+select proname from pg_proc where proname = '<hook_function_name>';
+select has_function_privilege('supabase_auth_admin', 'public.<hook_function_name>(jsonb)', 'EXECUTE'); -- true
+select has_function_privilege('authenticated', 'public.<hook_function_name>(jsonb)', 'EXECUTE');       -- false
+select has_schema_privilege('supabase_auth_admin', 'public', 'USAGE');                                 -- true
+```
+
+> **Caveats:** alterações na lógica do hook valem na próxima invocação (sem cache de TTL); erros retornados por `before-user-created` bloqueiam o cadastro do usuário; hooks no auth path devem usar apenas queries simples indexadas.
 
 ## Configuração — Dashboard e config.toml
 
@@ -873,4 +905,4 @@ grant select on table public.blocked_email_domains to supabase_auth_admin;
 - [supabase-edge-functions-auth](../supabase-edge-functions-auth/SKILL.md) — autenticação e segurança em Edge Functions
 - [supabase-mfa](../supabase-mfa/SKILL.md) — MFA TOTP e Phone; MFA Verification Hook para rate-limit
 - [supabase-rls-policies](../supabase-rls-policies/SKILL.md) — políticas RLS que consomem claims do `custom_access_token_hook`
-- [supabase-auth-hook-writer](../../agents/supabase-auth-hook-writer.md) — agente que escreve Auth Hooks com grants corretos e testes
+- [supabase-rbac-implementer](../../agents/supabase-rbac-implementer.md) — materializer de RBAC via `custom_access_token_hook`

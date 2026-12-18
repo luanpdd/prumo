@@ -5,18 +5,18 @@
     "version": "1.47.0"
   },
   "environment": {
-    "node": "v26.13.1",
-    "platform": "win32",
+    "node": "v22.23.2",
+    "platform": "linux",
     "arch": "x64",
     "iterations": 15,
-    "durationMs": 3790,
+    "durationMs": 2726.8,
     "manifestVerifiedOnDisk": true
   },
   "contextFootprint": {
     "baselineProfileId": "all-copy",
-    "baselineBytes": 3297389,
-    "baselineEstTokens": 801821,
-    "baselineClaudeMdEstTokens": 8209,
+    "baselineBytes": 3165523,
+    "baselineEstTokens": 770142,
+    "baselineClaudeMdEstTokens": 8023,
     "profiles": [
       {
         "id": "all-copy",
@@ -26,18 +26,18 @@
         "effectivePacks": [
           "all"
         ],
-        "markdownResources": 288,
+        "markdownResources": 282,
         "workflows": 2,
-        "totalResources": 290,
-        "catalogFiles": 291,
-        "catalogBytes": 3297389,
-        "catalogChars": 3207283,
-        "catalogEstTokens": 801821,
-        "claudeMdBytes": 34443,
-        "claudeMdChars": 32833,
-        "claudeMdEstTokens": 8209,
-        "totalFiles": 441,
-        "totalBytes": 4832897,
+        "totalResources": 284,
+        "catalogFiles": 285,
+        "catalogBytes": 3165523,
+        "catalogChars": 3080567,
+        "catalogEstTokens": 770142,
+        "claudeMdBytes": 33668,
+        "claudeMdChars": 32089,
+        "claudeMdEstTokens": 8023,
+        "totalFiles": 435,
+        "totalBytes": 4703810,
         "shareOfBaselinePct": 100,
         "savedVsBaselinePct": 0,
         "claudeMdSharePct": 100,
@@ -55,22 +55,22 @@
           "observability",
           "supabase"
         ],
-        "markdownResources": 240,
+        "markdownResources": 234,
         "workflows": 2,
-        "totalResources": 242,
-        "catalogFiles": 243,
-        "catalogBytes": 2740973,
-        "catalogChars": 2668627,
-        "catalogEstTokens": 667157,
-        "claudeMdBytes": 28737,
-        "claudeMdChars": 27396,
-        "claudeMdEstTokens": 6849,
-        "totalFiles": 393,
-        "totalBytes": 4276512,
-        "shareOfBaselinePct": 83.2,
-        "savedVsBaselinePct": 16.8,
-        "claudeMdSharePct": 83.4,
-        "claudeMdSavedPct": 16.6
+        "totalResources": 236,
+        "catalogFiles": 237,
+        "catalogBytes": 2609840,
+        "catalogChars": 2542644,
+        "catalogEstTokens": 635661,
+        "claudeMdBytes": 27962,
+        "claudeMdChars": 26652,
+        "claudeMdEstTokens": 6663,
+        "totalFiles": 387,
+        "totalBytes": 4148158,
+        "shareOfBaselinePct": 82.5,
+        "savedVsBaselinePct": 17.5,
+        "claudeMdSharePct": 83,
+        "claudeMdSavedPct": 17
       },
       {
         "id": "obs-copy",
@@ -87,18 +87,18 @@
         "workflows": 2,
         "totalResources": 143,
         "catalogFiles": 144,
-        "catalogBytes": 1117980,
-        "catalogChars": 1085216,
-        "catalogEstTokens": 271304,
+        "catalogBytes": 1108883,
+        "catalogChars": 1076378,
+        "catalogEstTokens": 269095,
         "claudeMdBytes": 16107,
         "claudeMdChars": 15328,
         "claudeMdEstTokens": 3832,
         "totalFiles": 294,
-        "totalBytes": 2653508,
-        "shareOfBaselinePct": 33.8,
-        "savedVsBaselinePct": 66.2,
-        "claudeMdSharePct": 46.7,
-        "claudeMdSavedPct": 53.3
+        "totalBytes": 2647190,
+        "shareOfBaselinePct": 34.9,
+        "savedVsBaselinePct": 65.1,
+        "claudeMdSharePct": 47.8,
+        "claudeMdSavedPct": 52.2
       },
       {
         "id": "core-copy",
@@ -114,18 +114,18 @@
         "workflows": 1,
         "totalResources": 89,
         "catalogFiles": 90,
-        "catalogBytes": 560063,
-        "catalogChars": 545662,
-        "catalogEstTokens": 136416,
+        "catalogBytes": 551676,
+        "catalogChars": 537534,
+        "catalogEstTokens": 134384,
         "claudeMdBytes": 9602,
         "claudeMdChars": 9143,
         "claudeMdEstTokens": 2286,
         "totalFiles": 240,
-        "totalBytes": 2095575,
-        "shareOfBaselinePct": 17,
-        "savedVsBaselinePct": 83,
-        "claudeMdSharePct": 27.8,
-        "claudeMdSavedPct": 72.2
+        "totalBytes": 2089967,
+        "shareOfBaselinePct": 17.4,
+        "savedVsBaselinePct": 82.6,
+        "claudeMdSharePct": 28.5,
+        "claudeMdSavedPct": 71.5
       },
       {
         "id": "all-reference",
@@ -135,20 +135,20 @@
         "effectivePacks": [
           "all"
         ],
-        "markdownResources": 288,
+        "markdownResources": 282,
         "workflows": 2,
-        "totalResources": 290,
-        "catalogFiles": 291,
-        "catalogBytes": 274984,
-        "catalogChars": 271631,
-        "catalogEstTokens": 67908,
-        "claudeMdBytes": 34443,
-        "claudeMdChars": 32833,
-        "claudeMdEstTokens": 8209,
-        "totalFiles": 441,
-        "totalBytes": 1810492,
-        "shareOfBaselinePct": 8.5,
-        "savedVsBaselinePct": 91.5,
+        "totalResources": 284,
+        "catalogFiles": 285,
+        "catalogBytes": 291449,
+        "catalogChars": 288143,
+        "catalogEstTokens": 72036,
+        "claudeMdBytes": 33668,
+        "claudeMdChars": 32089,
+        "claudeMdEstTokens": 8023,
+        "totalFiles": 435,
+        "totalBytes": 1829736,
+        "shareOfBaselinePct": 9.4,
+        "savedVsBaselinePct": 90.6,
         "claudeMdSharePct": 100,
         "claudeMdSavedPct": 0
       },
@@ -166,99 +166,99 @@
         "workflows": 1,
         "totalResources": 89,
         "catalogFiles": 90,
-        "catalogBytes": 77145,
-        "catalogChars": 76181,
-        "catalogEstTokens": 19046,
+        "catalogBytes": 83981,
+        "catalogChars": 83017,
+        "catalogEstTokens": 20755,
         "claudeMdBytes": 9602,
         "claudeMdChars": 9143,
         "claudeMdEstTokens": 2286,
         "totalFiles": 240,
-        "totalBytes": 1612657,
-        "shareOfBaselinePct": 2.4,
-        "savedVsBaselinePct": 97.6,
-        "claudeMdSharePct": 27.8,
-        "claudeMdSavedPct": 72.2
+        "totalBytes": 1622272,
+        "shareOfBaselinePct": 2.7,
+        "savedVsBaselinePct": 97.3,
+        "claudeMdSharePct": 28.5,
+        "claudeMdSavedPct": 71.5
       }
     ]
   },
   "runtimeLatencyMs": {
     "listKitFullCold": {
       "iterations": 15,
-      "p50Ms": 18.44,
-      "p95Ms": 31.66,
-      "minMs": 17.42,
-      "maxMs": 31.66
+      "p50Ms": 31.33,
+      "p95Ms": 43.56,
+      "minMs": 19.9,
+      "maxMs": 43.56
     },
     "listKitStubsCold": {
       "iterations": 15,
-      "p50Ms": 16.22,
-      "p95Ms": 19.79,
-      "minMs": 14.99,
-      "maxMs": 19.79
+      "p50Ms": 18.86,
+      "p95Ms": 32.05,
+      "minMs": 15.43,
+      "maxMs": 32.05
     },
     "listKitWarm": {
       "iterations": 15,
       "p50Ms": 0,
-      "p95Ms": 0.01,
+      "p95Ms": 0.02,
       "minMs": 0,
-      "maxMs": 0.01
+      "maxMs": 0.02
     },
     "packFilterCold": {
       "iterations": 15,
-      "p50Ms": 14.1,
-      "p95Ms": 16.63,
-      "minMs": 13.52,
-      "maxMs": 16.63
+      "p50Ms": 19.65,
+      "p95Ms": 28.25,
+      "minMs": 13.58,
+      "maxMs": 28.25
     },
     "syncDryRunReferenceCold": {
       "iterations": 15,
-      "p50Ms": 22.04,
-      "p95Ms": 26.65,
-      "minMs": 19.69,
-      "maxMs": 26.65
+      "p50Ms": 25.46,
+      "p95Ms": 29.34,
+      "minMs": 19.07,
+      "maxMs": 29.34
     },
     "mcpListToolsCold": {
       "iterations": 15,
-      "p50Ms": 19.31,
-      "p95Ms": 25.53,
-      "minMs": 14.97,
-      "maxMs": 25.53
+      "p50Ms": 32.1,
+      "p95Ms": 42.64,
+      "minMs": 22.85,
+      "maxMs": 42.64
     },
     "mcpListToolsWarm": {
       "iterations": 15,
-      "p50Ms": 0.15,
-      "p95Ms": 0.2,
-      "minMs": 0.13,
-      "maxMs": 0.2
+      "p50Ms": 0.37,
+      "p95Ms": 0.77,
+      "minMs": 0.16,
+      "maxMs": 0.77
     },
-    "stubsSpeedupFactor": 1.14
+    "stubsSpeedupFactor": 1.66
   },
   "scoreboard": {
     "catalog": {
-      "agents": 86,
+      "agents": 78,
       "commands": 99,
-      "skills": 103,
-      "markdownResources": 288,
+      "skills": 105,
+      "markdownResources": 282,
       "workflows": 2,
-      "totalResources": 290,
+      "totalResources": 284,
       "packs": 6,
       "ideTargets": 9
     },
     "costTier": {
-      "declared": 189,
-      "eligible": 189,
+      "declared": 183,
+      "eligible": 183,
       "coveragePct": 100,
       "byTier": {
         "leve": 111,
-        "medio": 47,
+        "medio": 41,
         "pesado": 31,
         "missing": 0
       }
     },
     "frontmatterGate": {
       "ok": true,
-      "validResources": 288,
-      "totalResources": 288,
+      "validResources": 282,
+      "totalResources": 282,
       "passRatePct": 100,
       "violationCount": 0
     },

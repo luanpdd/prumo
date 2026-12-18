@@ -84,6 +84,16 @@ O Supabase expõe endpoints SAML padrão para cada projeto:
 5. Adicionar attribute mappings (ver seção abaixo)
 6. Baixar metadata XML do Okta para usar no `supabase sso add`
 
+**Mapeamento de atributos canônico por IdP:**
+
+| Atributo Supabase | Okta | Azure AD / Entra ID | Google Workspace |
+|---|---|---|---|
+| `email` | `email` | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` | `email` |
+| `full_name` | `displayName` | `http://schemas.microsoft.com/identity/claims/displayname` | `displayName` |
+| `groups` | `groups` (Regex `.*` + `array: true`) | `http://schemas.microsoft.com/ws/2008/06/identity/claims/groups` (`array: true`) | `groups` (`array: true`) |
+
+> **Google Workspace:** ative **Signed response** no Custom SAML App. **Azure AD:** baixe o Federation Metadata XML em Single sign-on > SAML. **Rotação de certificado SAML:** execute `supabase sso update <provider-id> --metadata-url <url>`.
+
 ## Gerenciar Conexões SSO via Supabase CLI
 
 **Requisito:** Supabase CLI v1.46.4 ou superior.
@@ -372,6 +382,8 @@ create policy "Tenant isolado" on public.projetos
   using ((select public.sso_provider_id()) = sso_provider_id);
 ```
 
+**Tenant híbrido (SSO + email/password opt-in):** quando a tabela aceita usuários SSO e email/password no mesmo tenant, valide `(public.sso_provider_id() is not null and tenant_id in (select tenant_id from public.tenant_sso_providers where provider_id = public.sso_provider_id()::text)) or (public.sso_provider_id() is null and tenant_id in (select tenant_id from public.memberships where user_id = auth.uid()))` dentro de uma policy `as restrictive`.
+
 ## IdP-Initiated Flow — Caveat PKCE
 
 **IdP-initiated flow** é quando o usuário clica em um ícone no portal do IdP (ex: Okta App Dashboard) para acessar o app — sem que o SP inicie o fluxo.
@@ -394,6 +406,12 @@ export async function GET(request: NextRequest) {
 
   if (!providerId && !tenant) {
     return NextResponse.redirect(new URL('/auth/error', request.url))
+  }
+
+  // Validar domínio/tenant contra allowlist (proteção contra abuso de descoberta)
+  const allowedDomains = process.env.ALLOWED_SSO_DOMAINS?.split(',') ?? []
+  if (tenant && !allowedDomains.includes(`${tenant}.empresa.com`)) {
+    return NextResponse.redirect(new URL('/login?error=domain_not_allowed', request.url))
   }
 
   const cookieStore = await cookies()
@@ -544,4 +562,3 @@ supabase sso add \
 - [supabase-auth-ssr](../supabase-auth-ssr/SKILL.md) — padrão `@supabase/ssr` com Next.js e cookies
 - [supabase-custom-claims-rbac](../supabase-custom-claims-rbac/SKILL.md) — RBAC via custom claims combinado com SSO
 - [supabase-mfa](../supabase-mfa/SKILL.md) — MFA adicional para usuários SSO (TOTP sobre aal2)
-- [supabase-sso-saml-architect](../../agents/supabase-sso-saml-architect.md) — agente que configura SSO SAML end-to-end
