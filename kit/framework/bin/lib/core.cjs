@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync, execFileSync, spawnSync } = require('child_process');
-const { MODEL_PROFILES } = require('./model-profiles.cjs');
+const { MODEL_PROFILES, COST_TIER_PROFILES } = require('./model-profiles.cjs');
 
 // ─── Path helpers ────────────────────────────────────────────────────────────
 
@@ -997,6 +997,29 @@ const MODEL_ALIAS_MAP = {
   'haiku': 'claude-haiku-3-5',
 };
 
+const SAFE_AGENT_NAME_RE = /^[a-z0-9][a-z0-9_-]*$/i;
+
+/**
+ * Read `cost_tier` (`leve` | `medio` | `pesado`) from an agent's YAML frontmatter.
+ * Validates `agentType` as a safe single-segment identifier to prevent path traversal.
+ *
+ * @param {string} agentType
+ * @param {string} [agentsDir]
+ * @returns {'leve' | 'medio' | 'pesado' | null}
+ */
+function getAgentCostTier(agentType, agentsDir = getAgentsDir()) {
+  if (typeof agentType !== 'string' || !SAFE_AGENT_NAME_RE.test(agentType)) {
+    return null;
+  }
+  const agentFile = path.join(agentsDir, `${agentType}.md`);
+  const content = safeReadFile(agentFile);
+  if (!content) return null;
+  const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return null;
+  const tierMatch = fmMatch[1].match(/^cost_tier:\s*['"]?(leve|medio|pesado)['"]?\s*$/m);
+  return tierMatch ? tierMatch[1] : null;
+}
+
 function resolveModelInternal(cwd, agentType) {
   const config = loadConfig(cwd);
 
@@ -1014,12 +1037,20 @@ function resolveModelInternal(cwd, agentType) {
     return '';
   }
 
-  // Fall back to profile lookup
+  // Check inherit BEFORE profile/agent lookup so specialist agents outside MODEL_PROFILES
+  // never leak 'sonnet' on non-Anthropic/OpenRouter setups.
   const profile = String(config.model_profile || 'balanced').toLowerCase();
-  const agentModels = MODEL_PROFILES[agentType];
-  if (!agentModels) return 'sonnet';
   if (profile === 'inherit') return 'inherit';
-  const alias = agentModels[profile] || agentModels['balanced'] || 'sonnet';
+
+  let agentModels = MODEL_PROFILES[agentType];
+  if (!agentModels) {
+    const costTier = getAgentCostTier(agentType);
+    agentModels = costTier ? COST_TIER_PROFILES[costTier] : null;
+  }
+
+  const alias = agentModels
+    ? (agentModels[profile] || agentModels['balanced'] || 'sonnet')
+    : 'sonnet';
 
   // resolve_model_ids: true — map alias to full Claude model ID
   // Prevents 404s when the Task tool passes aliases directly to the API
@@ -1226,5 +1257,6 @@ module.exports = {
   getPhaseFileStats,
   readSubdirectories,
   getAgentsDir,
+  getAgentCostTier,
   checkAgentsInstalled,
 };
