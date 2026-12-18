@@ -15,7 +15,7 @@ const MODEL_PROFILES = {
   'research-synthesizer': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
   'debugger': { quality: 'opus', balanced: 'sonnet', budget: 'sonnet' },
   'codebase-mapper': { quality: 'sonnet', balanced: 'haiku', budget: 'haiku' },
-  'verifier': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
+  'verifier': { quality: 'opus', balanced: 'sonnet', budget: 'sonnet' },
   'plan-checker': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
   'integration-checker': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
   'nyquist-auditor': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
@@ -24,6 +24,12 @@ const MODEL_PROFILES = {
   'ui-auditor': { quality: 'sonnet', balanced: 'sonnet', budget: 'haiku' },
 };
 const VALID_PROFILES = Object.keys(MODEL_PROFILES['planner']);
+
+const COST_TIER_PROFILES = {
+  pesado: { quality: 'opus', balanced: 'sonnet', budget: 'sonnet' },
+  medio: { quality: 'sonnet', balanced: 'sonnet', budget: 'sonnet' },
+  leve: { quality: 'sonnet', balanced: 'haiku', budget: 'haiku' },
+};
 
 /**
  * Formats the agent-to-model mapping as a human-readable table (in string format).
@@ -63,6 +69,7 @@ function getAgentToModelMapForProfile(normalizedProfile) {
 module.exports = {
   MODEL_PROFILES,
   VALID_PROFILES,
+  COST_TIER_PROFILES,
   formatAgentToModelMapAsTable,
   getAgentToModelMapForProfile,
 };

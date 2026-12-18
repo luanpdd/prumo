@@ -14,16 +14,31 @@ Perfis de modelo controlam qual modelo Claude cada agente framework usa. Isso pe
 | research-synthesizer | sonnet | sonnet | haiku | inherit |
 | debugger | opus | sonnet | sonnet | inherit |
 | codebase-mapper | sonnet | haiku | haiku | inherit |
-| verifier | sonnet | sonnet | sonnet | inherit |
+| verifier | opus | sonnet | sonnet | inherit |
 | plan-checker | sonnet | sonnet | haiku | inherit |
 | integration-checker | sonnet | sonnet | haiku | inherit |
 | nyquist-auditor | sonnet | sonnet | haiku | inherit |
+| ui-researcher | opus | sonnet | haiku | inherit |
+| ui-checker | sonnet | sonnet | haiku | inherit |
+| ui-auditor | sonnet | sonnet | haiku | inherit |
+
+### Agents Especializados (fallback por `cost_tier`)
+
+Agentes especializados fora da tabela principal têm o modelo resolvido a partir do `cost_tier` declarado no frontmatter de `agents/<nome>.md` (com fallback seguro para `sonnet` se o arquivo ou campo estiver ausente):
+
+| `cost_tier` | `quality` | `balanced` | `budget` | `inherit` |
+|-------------|-----------|------------|----------|-----------|
+| `pesado` | opus | sonnet | sonnet | inherit |
+| `medio` | sonnet | sonnet | sonnet | inherit |
+| `leve` | sonnet | haiku | haiku | inherit |
+
+No perfil `inherit`, **todos** os agentes (core e especializados) retornam `inherit`.
 
 ## Filosofia dos Perfis
 
 **quality** - Máximo poder de raciocínio
-- Opus para todos os agentes de tomada de decisão
-- Sonnet para verificação somente-leitura
+- Opus para os agentes de tomada de decisão e para o `verifier` (avaliador nunca mais fraco que o `executor`)
+- Sonnet para checks leves somente-leitura (`plan-checker`, `integration-checker`, `nyquist-auditor`, `ui-checker`, `ui-auditor`)
 - Use quando: cota disponível, trabalho crítico de arquitetura
 
 **balanced** (padrão) - Alocação inteligente
@@ -88,7 +103,7 @@ Orquestradores resolvem o modelo antes de spawnar:
 ```
 1. Ler .planning/config.json
 2. Verificar model_overrides para override específico de agente
-3. Se não houver override, consultar agente na tabela de perfil
+3. Se não houver override, checar resolve_model_ids == "omit" → inherit → tabela de perfil (ou fallback por cost_tier)
 4. Passar parâmetro model para chamada Task
 ```
 
