@@ -52,8 +52,11 @@ O Supabase OAuth Server transforma seu projeto Supabase em um **authorization se
 ```toml
 [auth.oauth_server]
 enabled = true
+signing_algorithm = "RS256"                 # obrigatório assimétrico (RS256 ou ES256; nunca HS256)
+issuer = "https://<project-ref>.supabase.co/auth/v1"
 authorization_url_path = "/authorize"       # rota da UI de consentimento no seu app
 allow_dynamic_registration = true           # clients se registram via API
+extra_scopes = ["read:data", "write:data"]
 ```
 
 `authorization_url_path` aponta para a rota do **seu app** que renderiza a UI de consentimento. Supabase redireciona o usuário para lá com `?authorization_id=<uuid>` na URL.
@@ -89,6 +92,10 @@ export default async function AuthorizePage({ searchParams }: Props) {
 
   // IMPORTANTE: inicializar client DENTRO do request handler
   const supabase = await createClient()
+
+  // Verificar sessão antes de exibir consentimento (usuário anônimo vai para login com ?next=)
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return <p>Faça login em /login?next=/authorize?authorization_id={authorizationId}</p>
 
   const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId)
   if (error || !data) return <p>Autorização inválida ou expirada.</p>
@@ -167,6 +174,7 @@ const { data: publicClient, error } = await supabaseAdmin.auth.admin.oauth.creat
   redirect_uris: ['myapp://oauth/callback'],
   client_type: 'public',                     // sem client_secret
   token_endpoint_auth_method: 'none',        // PKCE obrigatório
+  require_pkce: true,
 })
 
 console.log(publicClient?.client_id)  // sb_publishable_...
@@ -360,6 +368,28 @@ Content-Type: application/json
 }
 ```
 
+### Validação de Bearer Token via JWKS (MCP / Resource Server)
+
+```ts
+import { createRemoteJWKSet, jwtVerify } from 'jose'
+
+const JWKS = createRemoteJWKSet(
+  new URL(`${process.env.SUPABASE_URL}/auth/v1/.well-known/jwks.json`)
+)
+
+export async function validateMCPToken(bearerToken: string) {
+  const { payload } = await jwtVerify(bearerToken, JWKS, {
+    issuer: `${process.env.SUPABASE_URL}/auth/v1`,
+    audience: 'authenticated',
+  })
+  return {
+    userId: payload.sub,
+    clientId: (payload as any).client_id ?? (payload as any).app_metadata?.client_id,
+    scopes: ((payload as any).scope ?? '').split(' ').filter(Boolean),
+  }
+}
+```
+
 ## Access Token Claims
 
 O access token JWT gerado pelo OAuth Server contém o claim especial `client_id`:
@@ -469,8 +499,10 @@ const { error } = await supabase.auth.oauth.revokeGrant('client-id-para-revogar'
 3. **Redirect URIs com match exato** — sem wildcards em produção; cada URI deve ser cadastrada explicitamente
 4. **Nunca expor `service_role` key no cliente** — registro de clients via Admin API é sempre server-side
 5. **Inicializar client Supabase DENTRO do request handler** — nunca em escopo de módulo (vazamento entre requests em Vercel Fluid compute / Edge Functions com conexões reutilizadas)
-6. **RLS com `client_id` controla acesso ao banco** — scopes controlam apenas dados OIDC (email, profile); RLS é a única barreira real para dados do banco
-7. **Separar clients por ambiente** — client de dev ≠ client de produção; redirect URIs não podem cruzar ambientes
+6. **RLS com `client_id` controla acesso ao banco** — scopes controlam apenas dados OIDC (email, profile); RLS é a única barreira real para dados do banco. Se precisar filtrar por scope no banco, mantenha tabela `oauth_client_scopes(client_id, scope, active)` e valide via `pg_policy` (`pg_get_expr`).
+7. **Separar clients por ambiente** — client de dev ≠ client de produção; redirect URIs devem ser HTTPS (exceto `localhost`) e nunca cruzar ambientes.
+8. **Validar `authorization_id` / `auth_request_id` no servidor** — endpoints `approve`/`deny` sem checagem expõem o fluxo a CSRF.
+9. **Supabase como IdP exige conta no Supabase** — não atua como proxy federado agnóstico para usuários sem conta; `client_secret` é exibido apenas uma vez em `createClient()`.
 
 ## Anti-patterns
 
@@ -534,5 +566,4 @@ await supabaseAdmin.auth.admin.oauth.createClient({
 - [supabase-auth-hooks](../supabase-auth-hooks/SKILL.md) — Custom Access Token Hook para claims por client_id
 - [supabase-rls-policies](../supabase-rls-policies/SKILL.md) — patterns RLS com claim client_id
 - [supabase-edge-functions-mcp-server](../supabase-edge-functions-mcp-server/SKILL.md) — MCP server em Edge Functions
-- [supabase-oauth-server-implementer](../../agents/supabase-oauth-server-implementer.md) — agente que materializa setup completo
 - [supabase-auth-ssr](../supabase-auth-ssr/SKILL.md) — @supabase/ssr e getClaims() no servidor

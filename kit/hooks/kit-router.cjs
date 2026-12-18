@@ -114,9 +114,11 @@ function buildDirective(matched) {
     );
   }
   lines.push(
-    'REGRA: para trabalho multi-passo destes domínios, DELEGUE via',
-    'Task(subagent_type="<agent>") em vez de implementar inline. Não improvise',
-    'o que um agent canônico já cobre — o valor do kit ESTÁ nos agents.',
+    'REGRA DE EXECUÇÃO (escolha pelo tipo de tarefa):',
+    '1. Regras estáticas / checklists / conhecimento (Auth, MFA, OAuth, SSO, RAG, OpenAPI, billing, padrões):',
+    '   aplique a Skill canônica + gate inline (sem abrir subagente).',
+    '2. Isolamento de contexto, auditoria independente, execução paralela ou materialização stateful/MCP:',
+    '   delegue via Task(subagent_type="<agent>") em vez de improvisar inline.',
     'Exceção: ação trivial de 1 passo (rename, fix de 1 linha, ajuste de texto)',
     '→ resolva inline. Disable: env KIT_MCP_NO_ROUTER=1.',
   );

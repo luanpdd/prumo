@@ -67,7 +67,7 @@ test('benchmarks: runBenchmarks computes valid deterministic metrics without mut
 
   // C. Scoreboard & guardrails
   const sb = result.scoreboard;
-  assert.ok(sb.catalog.agents >= 80, 'agents >= 80');
+  assert.ok(sb.catalog.agents >= 78, 'agents >= 78');
   assert.ok(sb.catalog.commands >= 90, 'commands >= 90');
   assert.ok(sb.catalog.skills >= 100, 'skills >= 100');
   assert.equal(sb.costTier.coveragePct, 100, '100% cost_tier coverage');
