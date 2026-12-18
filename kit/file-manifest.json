@@ -1,6 +1,6 @@
 {
   "version": "1.47.0",
-  "timestamp": "2026-12-18T00:31:14.386Z",
+  "timestamp": "2026-12-18T01:23:05.833Z",
   "files": {
     "COMANDOS.md": "d24ec61a6ec35db314cc5f2ae287bfb927b794789c8f1d558c55862f5e6534b2",
     "COMPATIBILITY.md": "e6c180cd98b37b5b1e3f2d4e81c2ddef9c214d252603fb6ed0cb782bfee6d0cd",
@@ -47,8 +47,8 @@
     "agents/org-onboarding-implementer.md": "d862b7423d6db4ead400997d0a258929e7146cb5b76ebad6f256b57b0d8a914a",
     "agents/payload-capture-instrumenter.md": "fc959c61747f6950dbc39f5468dc0673467b2c453c3f2884dbead792aea3980e",
     "agents/phase-researcher.md": "0bfc95ef200860af8ff00a2189b77d187928d7002a8a3a03fbf3f05a847bd114",
-    "agents/plan-checker.md": "ebf6bdbbf8260bac2800b2ffbc535670fa42ed5b186996dee7579c96f43750bf",
-    "agents/planner.md": "9306f09c1d7518d43e0ffb81cd3e94103c408faf3077f96f6fcd962a75a50f9c",
+    "agents/plan-checker.md": "dda1b4b46ac37e256981596fb0b65522a44de63aa581069bc8173bb4590f2450",
+    "agents/planner.md": "8c869efcbcc951c841f2ea06419cff16ad5b3806848f7e2df695d9976f954c4e",
     "agents/postmortem-writer.md": "0888156cee902a47f473cc453424a1790496a0710f0f4aeb161e53ecbbc201d9",
     "agents/project-researcher.md": "f12392525daf1e72daeb459e5b8e3cd245b85425408318ba60bb2f92d0ec649d",
     "agents/prr-conductor.md": "bc57f400ef76ff993ad74e3376c75714f4c09a8d52c6fa5b25e5f60f2027d3c4",
