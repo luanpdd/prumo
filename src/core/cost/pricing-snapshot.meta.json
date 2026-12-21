@@ -1,9 +1,9 @@
 {
-  "sha256": "8056e8e3deeea419aa104dca21b22294d46776b2e8f09319b470f22aafb3b9de",
-  "fetched_at": "2026-06-05T22:35:19.069Z",
+  "sha256": "a33cf2fd2071d73fcb8bd12c855bbd56b1a76f29b6b39cb87ccedf2a2f5d4aa8",
+  "fetched_at": "2026-12-21T04:52:52.259Z",
   "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-  "model_count": 261,
-  "litellm_commit": "5be0797d24a2f26eb2123e13788f90055a59d91d",
+  "model_count": 537,
+  "litellm_commit": "c88f817e5b1b7d5bfa7cfb1a1c6a36c134dcf4d9",
   "generator": "scripts/regen-pricing.mjs",
   "schema_version": 1
 }
